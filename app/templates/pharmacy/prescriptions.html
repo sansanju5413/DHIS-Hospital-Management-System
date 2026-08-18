@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Pharmacy Prescriptions{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>💊 Pharmacy Prescriptions</h1>
+  <p>Manage and dispense patient prescriptions</p>
+</div>
+
+<div class="table-card">
+  <div class="table-container pharmacy-table-container">
+    <table class="pharmacy-table dhis-table">
+      <thead>
+        <tr>
+          <th>Prescription ID</th>
+          <th>Patient ID</th>
+          <th>Doctor ID</th>
+          <th>Medicine</th>
+          <th>Dosage</th>
+          <th>Frequency</th>
+          <th>Duration</th>
+          <th>Quantity</th>
+          <th>Instructions</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for prescription in prescriptions %}
+
+        <tr>
+          <td>
+            <strong>{{ prescription.prescription_id }}</strong>
+          </td>
+
+          <td>{{ prescription.patient_id }}</td>
+
+          <td>{{ prescription.doctor_id }}</td>
+
+          <td>{{ prescription.medicine_name }}</td>
+
+          <td>{{ prescription.dosage }}</td>
+
+          <td>{{ prescription.frequency }}</td>
+
+          <td>{{ prescription.duration }} days</td>
+
+          <td>
+            <strong>{{ prescription.quantity }}</strong>
+          </td>
+
+          <td class="instructions">{{ prescription.instructions }}</td>
+
+          <td>{{ prescription.prescribed_date }}</td>
+
+          <td>
+            {% if prescription.status == "Dispensed" %}
+
+            <span class="status-badge status-dispensed"> ✓ Dispensed </span>
+
+            {% else %}
+
+            <span class="status-badge status-prescribed"> ● Prescribed </span>
+
+            {% endif %}
+          </td>
+
+          <td>
+            {% if prescription.status == "Prescribed" %}
+
+            <a
+              href="{{ url_for(
+                                  'pharmacy.dispense_prescription',
+                                  id=prescription.id
+                              ) }}"
+              class="dispense-btn btn btn-success btn-sm"
+              onclick="
+                return confirm(
+                  'Are you sure you want to dispense this prescription?',
+                );
+              "
+            >
+              💊 Dispense
+            </a>
+
+            {% else %}
+
+            <span class="already-dispensed"> Completed </span>
+
+            {% endif %}
+          </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+          <td colspan="12" class="no-data">📋 No prescriptions found.</td>
+        </tr>
+
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="back-button">
+  <a href="{{ url_for('pharmacy.pharmacy_home') }}"> ← Back to Pharmacy </a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Access Denied{% endblock %}
+{% block content %}
+
+<div style="display:flex;align-items:center;justify-content:center;min-height:65vh;">
+  <div class="form-card" style="max-width:500px;text-align:center;padding:48px 32px;">
+
+    <div style="font-size:56px;margin-bottom:16px;">🔒</div>
+
+    <h1 style="font-size:24px;color:var(--clr-danger);margin-bottom:8px;">Access Restricted</h1>
+    <h2 style="font-size:16px;color:var(--clr-text-muted);margin-bottom:24px;font-weight:400;">Permission Denied</h2>
+
+    <p style="color:var(--clr-text);font-size:14px;margin-bottom:16px;">Only Radiologists can update radiology reports.</p>
+
+    <div class="flash-message warning" style="justify-content:center;margin-bottom:28px;">
+      You are currently logged in as: <strong style="margin-left:4px;">{{ session.get("role_name") }}</strong>
+    </div>
+
+    <a href="{{ url_for('radiologist.radiologist_dashboard') }}" class="btn btn-primary btn-lg">
+      ← Back to Radiology
+    </a>
+
+  </div>
+</div>
+
+{% endblock %}

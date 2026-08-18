@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Collect Payment{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>💳 Collect Payment</h1>
+  <p>Process payment for Bill ID: {{ bill.bill_id }}</p>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+  <!-- BILL DETAILS -->
+  <div class="info-card">
+    <div class="info-card-header"><h3>📋 Bill Summary</h3></div>
+    <div class="info-card-body" style="padding:0;">
+      <table class="detail-table">
+        <tr><th>Bill ID</th><td><strong>{{ bill.bill_id }}</strong></td></tr>
+        <tr><th>Patient ID</th><td>{{ bill.patient_id }}</td></tr>
+        <tr><th>Appointment ID</th><td>{{ bill.appointment_id or "—" }}</td></tr>
+        <tr><th>Consultation</th><td>₹{{ bill.consultation_charge }}</td></tr>
+        <tr><th>Pharmacy</th><td>₹{{ bill.pharmacy_charge }}</td></tr>
+        <tr><th>Laboratory</th><td>₹{{ bill.laboratory_charge }}</td></tr>
+        <tr><th>Radiology</th><td>₹{{ bill.radiology_charge }}</td></tr>
+        <tr><th>Bed Charge</th><td>₹{{ bill.bed_charge }}</td></tr>
+        <tr><th>Bed Days</th><td>{{ bill.bed_days }}</td></tr>
+        <tr><th>Other</th><td>₹{{ bill.other_charge }}</td></tr>
+        <tr style="background:var(--clr-border-light);font-weight:700;">
+          <th>Total Amount</th>
+          <td style="font-size:18px;color:var(--clr-primary);">₹{{ bill.total_amount }}</td>
+        </tr>
+        <tr>
+          <th>Current Status</th>
+          <td><span class="status-badge badge-warning">{{ bill.payment_status }}</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- PAYMENT FORM -->
+  <div>
+    <div class="form-card">
+      <h3>💳 Confirm Payment</h3>
+
+      {% if error %}
+      <div class="flash-message error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST">
+        <div class="form-group" style="margin-bottom:20px;">
+          <label for="payment_method">Payment Method</label>
+          <select id="payment_method" name="payment_method" required>
+            <option value="">-- Select Payment Method --</option>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="UPI">UPI</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-success btn-lg btn-block">💳 Confirm Payment</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="back-button">
+      <a href="{{ url_for('billing.billing_home') }}">← Back to Billing</a>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

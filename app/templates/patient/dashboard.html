@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+
+<div class="dashboard-header">
+  <div>
+    <h1>Patient Dashboard</h1>
+    <p>Welcome, <strong>{{ patient.full_name }}</strong> 👋</p>
+    <span>View your appointments, prescriptions, test results, and bills</span>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="quick-actions">
+  <a href="{{ url_for('appointment.patient_book_appointment') }}" class="btn btn-primary">➕ Book Appointment</a>
+  <a href="{{ url_for('appointment.patient_appointments') }}" class="btn btn-outline">📋 My Appointments</a>
+  <a href="{{ url_for('patient.change_password') }}" class="btn btn-secondary">🔐 Change Password</a>
+</div>
+
+<!-- Personal Info -->
+<div class="info-card" style="margin-bottom:28px;">
+  <div class="info-card-header"><h3>👤 My Information</h3></div>
+  <div class="info-card-body" style="padding:0;">
+    <table class="detail-table">
+      <tr><th>Patient ID</th><td>{{ patient.patient_id }}</td></tr>
+      <tr><th>Full Name</th><td>{{ patient.full_name }}</td></tr>
+      <tr><th>Age</th><td>{{ patient.age }}</td></tr>
+      <tr><th>Gender</th><td>{{ patient.gender }}</td></tr>
+      <tr><th>Phone</th><td>{{ patient.phone }}</td></tr>
+      <tr><th>Blood Group</th><td>{{ patient.blood_group or "—" }}</td></tr>
+      <tr><th>Address</th><td>{{ patient.address or "—" }}</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Appointments -->
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>📅 My Appointments</h2>
+    <a href="{{ url_for('appointment.patient_book_appointment') }}" class="btn btn-primary btn-sm">➕ Book</a>
+  </div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr><th>Appt. ID</th><th>Doctor ID</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for appointment in appointments %}
+        <tr>
+          <td><strong>{{ appointment.appointment_id }}</strong></td>
+          <td>{{ appointment.doctor_id }}</td>
+          <td>{{ appointment.appointment_date }}</td>
+          <td>{{ appointment.appointment_time }}</td>
+          <td>{{ appointment.reason or "—" }}</td>
+          <td>
+            {% set s = appointment.status %}
+            {% if s == "Confirmed" %}<span class="status-badge badge-success">{{ s }}</span>
+            {% elif s == "Pending" or s == "Awaiting Patient Confirmation" %}<span class="status-badge badge-warning">{{ s }}</span>
+            {% elif s in ["Cancelled","Rejected"] %}<span class="status-badge badge-danger">{{ s }}</span>
+            {% elif s == "Completed" %}<span class="status-badge badge-neutral">{{ s }}</span>
+            {% else %}<span class="status-badge badge-info">{{ s }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="no-data">No appointments found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Prescriptions -->
+<div class="table-card">
+  <div class="table-card-header"><h2>💊 My Prescriptions</h2></div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr><th>Rx ID</th><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Qty</th><th>Instructions</th><th>Date</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for prescription in prescriptions %}
+        <tr>
+          <td><strong>{{ prescription.prescription_id }}</strong></td>
+          <td>{{ prescription.medicine_name }}</td>
+          <td>{{ prescription.dosage }}</td>
+          <td>{{ prescription.frequency }}</td>
+          <td>{{ prescription.duration }}</td>
+          <td>{{ prescription.quantity }}</td>
+          <td>{{ prescription.instructions or "—" }}</td>
+          <td>{{ prescription.prescribed_date }}</td>
+          <td>
+            {% if prescription.status == "Dispensed" %}
+              <span class="status-badge status-dispensed">✓ Dispensed</span>
+            {% else %}
+              <span class="status-badge status-prescribed">● Prescribed</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="no-data">No prescriptions found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Lab Tests -->
+<div class="table-card">
+  <div class="table-card-header"><h2>🧪 My Laboratory Tests</h2></div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr><th>Test ID</th><th>Test Name</th><th>Type</th><th>Date</th><th>Result</th><th>Status</th><th>Remarks</th></tr>
+      </thead>
+      <tbody>
+        {% for test in laboratory_tests %}
+        <tr>
+          <td><strong>{{ test.test_id }}</strong></td>
+          <td>{{ test.test_name }}</td>
+          <td>{{ test.test_type }}</td>
+          <td>{{ test.test_date }}</td>
+          <td>{{ test.result or "Pending" }}</td>
+          <td>
+            {% if test.status == "Completed" %}<span class="status-badge badge-success">{{ test.status }}</span>
+            {% else %}<span class="status-badge badge-warning">{{ test.status }}</span>
+            {% endif %}
+          </td>
+          <td>{{ test.remarks or "—" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="no-data">No laboratory tests found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Radiology -->
+<div class="table-card">
+  <div class="table-card-header"><h2>🩻 My Radiology Reports</h2></div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr><th>Test ID</th><th>Test Name</th><th>Date</th><th>Result</th><th>Status</th><th>Remarks</th></tr>
+      </thead>
+      <tbody>
+        {% for test in radiology_tests %}
+        <tr>
+          <td><strong>{{ test.test_id }}</strong></td>
+          <td>{{ test.test_name }}</td>
+          <td>{{ test.test_date }}</td>
+          <td>{{ test.result or "Pending" }}</td>
+          <td>
+            {% if test.status == "Completed" %}<span class="status-badge badge-success">{{ test.status }}</span>
+            {% else %}<span class="status-badge badge-warning">{{ test.status }}</span>
+            {% endif %}
+          </td>
+          <td>{{ test.remarks or "—" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="no-data">No radiology reports found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Bills -->
+<div class="table-card">
+  <div class="table-card-header"><h2>💰 My Bills</h2></div>
+  <div class="table-container">
+    <table class="dhis-table" style="min-width:1000px;">
+      <thead>
+        <tr><th>Bill ID</th><th>Date</th><th>Consultation</th><th>Pharmacy</th><th>Laboratory</th><th>Radiology</th><th>Bed Charge</th><th>Bed Days</th><th>Other</th><th>Total</th><th>Status</th><th>Method</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for bill in bills %}
+        <tr>
+          <td><strong>{{ bill.bill_id }}</strong></td>
+          <td>{{ bill.bill_date }}</td>
+          <td>₹{{ bill.consultation_charge }}</td>
+          <td>₹{{ bill.pharmacy_charge }}</td>
+          <td>₹{{ bill.laboratory_charge }}</td>
+          <td>₹{{ bill.radiology_charge }}</td>
+          <td>₹{{ bill.bed_charge or 0 }}</td>
+          <td>{{ bill.bed_days or 0 }}</td>
+          <td>₹{{ bill.other_charge }}</td>
+          <td><strong>₹{{ bill.total_amount }}</strong></td>
+          <td>
+            {% if bill.payment_status == "Paid" %}
+              <span class="status-badge badge-success">✅ Paid</span>
+            {% else %}
+              <span class="status-badge badge-warning">⏳ Pending</span>
+            {% endif %}
+          </td>
+          <td>{{ bill.payment_method or "—" }}</td>
+          <td>
+            <a href="{{ url_for('patient.view_bill', id=bill.id) }}" class="btn btn-info btn-sm">🧾 View</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="13" class="no-data">No bills found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

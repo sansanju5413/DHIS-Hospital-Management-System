@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Discharge Patient{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>🏥 Discharge Patient</h1>
+  <p>{{ patient.full_name }} (ID: {{ patient.patient_id }})</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;">
+
+  <div class="info-card">
+    <div class="info-card-header"><h3>👤 Patient Details</h3></div>
+    <div class="info-card-body" style="padding:0;">
+      <table class="detail-table">
+        <tr><th>Patient ID</th><td>{{ patient.patient_id }}</td></tr>
+        <tr><th>Name</th><td>{{ patient.full_name }}</td></tr>
+        <tr><th>Age</th><td>{{ patient.age }}</td></tr>
+        <tr><th>Gender</th><td>{{ patient.gender }}</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header"><h3>🛏️ Current Bed</h3></div>
+    <div class="info-card-body" style="padding:0;">
+      <table class="detail-table">
+        <tr><th>Bed ID</th><td>{{ bed.bed_id }}</td></tr>
+        <tr><th>Bed Number</th><td>{{ bed.bed_number }}</td></tr>
+        <tr><th>Ward</th><td>{{ bed.ward.ward_name }}</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="form-card">
+  <h3>📝 Discharge Information</h3>
+  <form method="POST">
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="discharge_reason">Discharge Reason</label>
+      <select id="discharge_reason" name="discharge_reason" required>
+        <option value="">-- Select Reason --</option>
+        <option value="Recovered">Recovered</option>
+        <option value="Treatment Completed">Treatment Completed</option>
+        <option value="Referred">Referred</option>
+        <option value="Patient Request">Patient Request</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom:24px;">
+      <label for="discharge_notes">Discharge Notes</label>
+      <textarea id="discharge_notes" name="discharge_notes" rows="4" placeholder="Enter discharge notes..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-danger btn-lg" onclick="return confirm('Are you sure you want to discharge this patient?');">🏥 Discharge Patient</button>
+      <a href="{{ url_for('nurse.view_patient', id=patient.id) }}" class="btn btn-secondary">← Back to Patient Care</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

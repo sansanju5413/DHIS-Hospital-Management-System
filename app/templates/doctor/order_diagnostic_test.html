@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Order Diagnostic Test{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>🧪 Order Diagnostic Test</h1>
+  <p>Patient: {{ patient.full_name }} (ID: {{ patient.patient_id }})</p>
+</div>
+
+<div class="form-card" style="max-width:650px;">
+  <h3>Diagnostic Test Request</h3>
+  <form method="POST">
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="department">Department</label>
+      <select name="department" id="department" required onchange="updateTestTypes()">
+        <option value="">Select Department</option>
+        <option value="Laboratory">Laboratory</option>
+        <option value="Radiology">Radiology</option>
+      </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="test_name">Test Name</label>
+      <input type="text" name="test_name" id="test_name" required placeholder="Example: Complete Blood Count">
+    </div>
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="test_type">Test Type</label>
+      <select name="test_type" id="test_type" required>
+        <option value="">Select Department First</option>
+      </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="remarks">Remarks</label>
+      <textarea id="remarks" name="remarks" rows="3" placeholder="Optional remarks"></textarea>
+    </div>
+
+    <div style="margin-bottom:20px;color:var(--clr-info-text);font-size:13px;font-weight:500;">
+      ℹ️ Test ID will be generated automatically after selecting the department.
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">🧪 Order Diagnostic Test</button>
+      <a href="{{ url_for('doctor.view_patient', id=patient.id) }}" class="btn btn-secondary">← Back to Patient</a>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  function updateTestTypes() {
+    const department = document.getElementById("department").value;
+    const testType = document.getElementById("test_type");
+    const testName = document.getElementById("test_name");
+
+    testType.innerHTML = "";
+    testName.value = "";
+
+    if (department === "Laboratory") {
+      const laboratoryTests = ["Blood Test", "Urine Test", "Biochemistry", "Microbiology", "Pathology"];
+      laboratoryTests.forEach(function (test) {
+        const option = document.createElement("option");
+        option.value = test;
+        option.textContent = test;
+        testType.appendChild(option);
+      });
+    } else if (department === "Radiology") {
+      const radiologyTests = ["X-Ray", "CT Scan", "MRI", "Ultrasound"];
+      radiologyTests.forEach(function (test) {
+        const option = document.createElement("option");
+        option.value = test;
+        option.textContent = test;
+        testType.appendChild(option);
+      });
+    }
+  }
+</script>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Add New Bed{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>➕ Add New Bed</h1>
+  <p>Register a new hospital bed in a ward</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="form-card" style="max-width:550px;">
+  <h3>Bed Configuration</h3>
+  <form method="POST">
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="bed_id">Bed ID</label>
+      <input type="text" id="bed_id" name="bed_id" placeholder="Example: BED020" required>
+    </div>
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="bed_number">Bed Number</label>
+      <input type="text" id="bed_number" name="bed_number" placeholder="Example: B020" required>
+    </div>
+
+    <div class="form-group" style="margin-bottom:24px;">
+      <label for="ward_id">Ward</label>
+      <select id="ward_id" name="ward_id" required>
+        <option value="">-- Select Ward --</option>
+        {% for ward in wards %}
+        <option value="{{ ward.id }}">
+          {{ ward.ward_id }} - {{ ward.ward_name }} - {{ ward.floor }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Save Bed</button>
+      <a href="{{ url_for('bed.bed_home') }}" class="btn btn-secondary">← Back to Bed Management</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

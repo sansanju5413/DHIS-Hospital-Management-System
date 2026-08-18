@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block content %}
+
+<div class="dashboard-header">
+  <div>
+    <h1>Doctor Dashboard</h1>
+    <p>Welcome, <strong>{{ username }}</strong> 👋</p>
+    <span>Manage your patients, appointments, and clinical activities</span>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="quick-actions" style="margin-bottom:28px;">
+  <a href="{{ url_for('appointment.doctor_appointments') }}" class="btn btn-primary">📅 View My Appointments</a>
+  <a href="{{ url_for('doctor.doctor_patients') }}" class="btn btn-outline">👥 View My Patients</a>
+</div>
+
+<!-- Action Cards -->
+<div class="dashboard-cards" style="grid-template-columns:repeat(2,1fr);margin-bottom:28px;">
+
+  <a href="{{ url_for('appointment.doctor_appointments') }}" class="dashboard-card-link">
+    <div class="card" style="border-left:4px solid #2563eb;">
+      <div class="card-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">📅</div>
+      <div class="card-content">
+        <h3>Today's Work</h3>
+        <p style="font-size:14px;font-weight:500;color:var(--clr-text-muted);">View &amp; manage confirmed patient appointments</p>
+      </div>
+    </div>
+  </a>
+
+  <a href="{{ url_for('doctor.doctor_patients') }}" class="dashboard-card-link">
+    <div class="card" style="border-left:4px solid #059669;">
+      <div class="card-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">👥</div>
+      <div class="card-content">
+        <h3>Patient Care</h3>
+        <p style="font-size:14px;font-weight:500;color:var(--clr-text-muted);">View your patients and access medical information</p>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+<!-- Responsibilities -->
+<div class="info-card">
+  <div class="info-card-header">
+    <h3>📋 Doctor Responsibilities</h3>
+  </div>
+  <div class="info-card-body">
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+      <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--clr-text);">
+        <span style="width:24px;height:24px;border-radius:50%;background:var(--clr-success-bg);color:var(--clr-success-text);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">✓</span>
+        Review confirmed appointments
+      </li>
+      <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--clr-text);">
+        <span style="width:24px;height:24px;border-radius:50%;background:var(--clr-success-bg);color:var(--clr-success-text);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">✓</span>
+        Examine patients
+      </li>
+      <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--clr-text);">
+        <span style="width:24px;height:24px;border-radius:50%;background:var(--clr-success-bg);color:var(--clr-success-text);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">✓</span>
+        Prescribe medicines
+      </li>
+      <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--clr-text);">
+        <span style="width:24px;height:24px;border-radius:50%;background:var(--clr-success-bg);color:var(--clr-success-text);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">✓</span>
+        Order laboratory and radiology tests
+      </li>
+      <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--clr-text);">
+        <span style="width:24px;height:24px;border-radius:50%;background:var(--clr-success-bg);color:var(--clr-success-text);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">✓</span>
+        Review diagnostic results
+      </li>
+      <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--clr-text);">
+        <span style="width:24px;height:24px;border-radius:50%;background:var(--clr-success-bg);color:var(--clr-success-text);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">✓</span>
+        Request patient admission when required
+      </li>
+      <li style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--clr-text);">
+        <span style="width:24px;height:24px;border-radius:50%;background:var(--clr-success-bg);color:var(--clr-success-text);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">✓</span>
+        Complete consultation after seeing the patient
+      </li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}

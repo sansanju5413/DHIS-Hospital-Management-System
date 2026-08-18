@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>📅 Book Appointment</h1>
+  <p>Schedule a doctor consultation</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="info-card" style="margin-bottom:24px;max-width:600px;">
+  <div class="info-card-header"><h3>👤 Patient Details</h3></div>
+  <div class="info-card-body" style="padding:0;">
+    <table class="detail-table">
+      <tr><th>Patient ID</th><td><strong>{{ patient.patient_id }}</strong></td></tr>
+      <tr><th>Name</th><td>{{ patient.full_name }}</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="form-card" style="max-width:600px;">
+  <h3>Appointment Details</h3>
+  <form method="POST">
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="doctor_id">Select Doctor</label>
+      <select id="doctor_id" name="doctor_id" required>
+        <option value="">Select Doctor</option>
+        {% for doctor in doctors %}
+        <option value="{{ doctor.doctor_id }}">
+          {{ doctor.doctor_id }} - {{ doctor.full_name }} - {{ doctor.specialization }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-grid" style="margin-bottom:16px;">
+      <div class="form-group">
+        <label for="appointment_date">Appointment Date</label>
+        <input type="date" id="appointment_date" name="appointment_date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="appointment_time">Appointment Time</label>
+        <input type="time" id="appointment_time" name="appointment_time" required>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:24px;">
+      <label for="reason">Reason for Visit</label>
+      <textarea id="reason" name="reason" rows="3" placeholder="Enter reason for appointment"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">📅 Book Appointment</button>
+      <a href="{{ url_for('appointment.patient_appointments') }}" class="btn btn-secondary">← Back to Appointments</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% block title %}Receptionist Dashboard{% endblock %}
+{% block content %}
+
+<div class="dashboard-header">
+  <div>
+    <h1>Receptionist Dashboard</h1>
+    <p>Welcome, <strong>{{ session.username }}</strong> 👋</p>
+    <span>Manage appointments, admissions, and patient registration</span>
+  </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="dashboard-cards" style="grid-template-columns:repeat(4,1fr);margin-bottom:28px;">
+
+  <div class="dashboard-card-link" style="cursor:default;">
+    <div class="card" style="border-left:4px solid #2563eb;">
+      <div class="card-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">👥</div>
+      <div class="card-content">
+        <h3>Total Patients</h3>
+        <p>{{ patients|length }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-card-link" style="cursor:default;">
+    <div class="card" style="border-left:4px solid #059669;">
+      <div class="card-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">👨‍⚕️</div>
+      <div class="card-content">
+        <h3>Total Doctors</h3>
+        <p>{{ doctors|length }}</p>
+      </div>
+    </div>
+  </div>
+
+  <a href="{{ url_for('appointment.appointments') }}" class="dashboard-card-link">
+    <div class="card" style="border-left:4px solid #d97706;">
+      <div class="card-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">📅</div>
+      <div class="card-content">
+        <h3>Pending Appointments</h3>
+        <p>{{ appointments | selectattr("status","equalto","Pending") | list | length }}</p>
+      </div>
+    </div>
+  </a>
+
+  <a href="{{ url_for('admission.admission_home') }}" class="dashboard-card-link">
+    <div class="card" style="border-left:4px solid #dc2626;">
+      <div class="card-icon" style="background:linear-gradient(135deg,#fee2e2,#fecaca);">🏥</div>
+      <div class="card-content">
+        <h3>Pending Admissions</h3>
+        <p>{{ admission_requests | selectattr("status","equalto","Pending") | list | length }}</p>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="quick-actions">
+  <a href="{{ url_for('receptionist.receptionist_book_appointment') }}" class="btn btn-primary">➕ Book Appointment</a>
+  <a href="{{ url_for('receptionist.admissions') }}" class="btn btn-success">🏥 Admit Patient</a>
+  <a href="{{ url_for('receptionist.doctor_availability') }}" class="btn btn-outline">⚙️ Doctor Availability</a>
+  <a href="{{ url_for('receptionist.doctor_holidays') }}" class="btn btn-outline">📅 Doctor Holidays</a>
+</div>
+
+<!-- APPOINTMENT REQUESTS -->
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>📅 Appointment Requests</h2>
+    <span style="font-size:13px;color:var(--clr-text-muted);">Review and manage patient appointment requests</span>
+  </div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Appt. ID</th>
+          <th>Patient ID</th>
+          <th>Doctor ID</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for appointment in appointments %}
+        {% if appointment.status in ["Pending","Awaiting Patient Confirmation","Confirmed"] %}
+        <tr>
+          <td><strong>{{ appointment.appointment_id }}</strong></td>
+          <td>{{ appointment.patient_id }}</td>
+          <td>{{ appointment.doctor_id }}</td>
+          <td>{{ appointment.appointment_date }}</td>
+          <td>{{ appointment.appointment_time }}</td>
+          <td>{{ appointment.reason or "—" }}</td>
+          <td>
+            {% if appointment.status == "Pending" %}
+              <span class="status-badge badge-warning">⏳ Pending</span>
+            {% elif appointment.status == "Awaiting Patient Confirmation" %}
+              <span class="status-badge badge-info">⏳ Waiting for Patient</span>
+            {% elif appointment.status == "Confirmed" %}
+              <span class="status-badge badge-success">✅ Confirmed</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="action-row">
+              {% if appointment.status == "Pending" %}
+              <a class="btn btn-success btn-sm" href="{{ url_for('appointment.confirm_appointment', id=appointment.id) }}">✅ Accept</a>
+              <a class="btn btn-info btn-sm" href="{{ url_for('appointment.reschedule_appointment', id=appointment.id) }}">📅 Reschedule</a>
+              <a class="btn btn-danger btn-sm" href="{{ url_for('appointment.reject_appointment', id=appointment.id) }}" onclick="return confirm('Reject this appointment?');">❌ Reject</a>
+              {% elif appointment.status == "Awaiting Patient Confirmation" %}
+              <span style="font-size:13px;color:var(--clr-text-muted);">⏳ Waiting for Patient</span>
+              {% elif appointment.status == "Confirmed" %}
+              <span style="font-size:13px;color:var(--clr-success);">✔ Patient Confirmed</span>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endif %}
+        {% else %}
+        <tr><td colspan="8" class="no-data">No appointment requests found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ADMISSION REQUESTS -->
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>🏥 Doctor Admission Requests</h2>
+    <span style="font-size:13px;color:var(--clr-text-muted);">Review admission requests submitted by doctors</span>
+  </div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Request ID</th>
+          <th>Patient ID</th>
+          <th>Doctor ID</th>
+          <th>Type</th>
+          <th>Reason</th>
+          <th>Remarks</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for request in admission_requests %}
+        <tr>
+          <td><strong>{{ request.request_id }}</strong></td>
+          <td>{{ request.patient_id }}</td>
+          <td>{{ request.doctor_id }}</td>
+          <td>{{ request.admission_type }}</td>
+          <td>{{ request.reason }}</td>
+          <td>{{ request.remarks or "—" }}</td>
+          <td>{{ request.requested_date }}</td>
+          <td>
+            {% if request.status == "Pending" %}
+              <span class="status-badge badge-warning">⏳ Pending</span>
+            {% elif request.status == "Approved" %}
+              <span class="status-badge badge-success">✅ Approved</span>
+            {% elif request.status == "Rejected" %}
+              <span class="status-badge badge-danger">❌ Rejected</span>
+            {% else %}
+              <span class="status-badge badge-neutral">{{ request.status }}</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="action-row">
+              {% if request.status == "Pending" %}
+              <a class="btn btn-success btn-sm" href="{{ url_for('receptionist.approve_admission_request', id=request.id) }}">✅ Approve</a>
+              <a class="btn btn-danger btn-sm" href="{{ url_for('receptionist.reject_admission_request', id=request.id) }}" onclick="return confirm('Reject this admission request?');">❌ Reject</a>
+              {% elif request.status == "Approved" %}
+              <span style="color:var(--clr-success);font-weight:600;font-size:13px;">✔ Approved</span>
+              {% elif request.status == "Rejected" %}
+              <span style="color:var(--clr-danger);font-weight:600;font-size:13px;">❌ Rejected</span>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="no-data">No admission requests found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PATIENTS -->
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>👥 Patients</h2>
+  </div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Patient ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Phone</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for patient in patients %}
+        <tr>
+          <td><strong>{{ patient.patient_id }}</strong></td>
+          <td>{{ patient.full_name }}</td>
+          <td>{{ patient.age }}</td>
+          <td>{{ patient.gender }}</td>
+          <td>{{ patient.phone }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="no-data">No patients found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

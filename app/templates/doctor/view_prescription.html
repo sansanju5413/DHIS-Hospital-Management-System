@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Prescription — {{ prescription.prescription_id }}{% endblock %}
+{% block content %}
+
+<div class="prescription-container" style="background:#fff;padding:32px;border-radius:12px;box-shadow:var(--shadow-sm);border:1px solid var(--clr-border);max-width:800px;margin:0 auto 24px;">
+
+  <!-- HEADER -->
+  <div class="prescription-header">
+    <h1>DHIS</h1>
+    <p>Digital Hospital Information System</p>
+    <h2>PRESCRIPTION</h2>
+  </div>
+
+  <!-- PRESCRIPTION INFORMATION -->
+  <h3>Prescription Information</h3>
+  <table class="prescription-table">
+    <tr>
+      <th>Prescription ID</th>
+      <td>{{ prescription.prescription_id }}</td>
+    </tr>
+    <tr>
+      <th>Prescribed Date</th>
+      <td>{{ prescription.prescribed_date }}</td>
+    </tr>
+    <tr>
+      <th>Status</th>
+      <td><span class="status-badge {% if prescription.status == 'Dispensed' %}status-dispensed{% else %}status-prescribed{% endif %}">{{ prescription.status }}</span></td>
+    </tr>
+  </table>
+
+  <!-- PATIENT INFORMATION -->
+  <h3>Patient Information</h3>
+  <table class="prescription-table">
+    <tr>
+      <th>Patient ID</th>
+      <td>{{ patient.patient_id }}</td>
+    </tr>
+    <tr>
+      <th>Full Name</th>
+      <td>{{ patient.full_name }}</td>
+    </tr>
+    <tr>
+      <th>Age</th>
+      <td>{{ patient.age }}</td>
+    </tr>
+    <tr>
+      <th>Gender</th>
+      <td>{{ patient.gender }}</td>
+    </tr>
+    <tr>
+      <th>Phone</th>
+      <td>{{ patient.phone }}</td>
+    </tr>
+  </table>
+
+  <!-- DOCTOR INFORMATION -->
+  <h3>Doctor Information</h3>
+  <table class="prescription-table">
+    <tr>
+      <th>Doctor ID</th>
+      <td>{{ doctor.doctor_id }}</td>
+    </tr>
+    <tr>
+      <th>Doctor Name</th>
+      <td>{{ doctor.full_name }}</td>
+    </tr>
+    <tr>
+      <th>Specialization</th>
+      <td>{{ doctor.specialization }}</td>
+    </tr>
+  </table>
+
+  <!-- MEDICINE INFORMATION -->
+  <h3>Medicine Information</h3>
+  <table class="medicine-table">
+    <thead>
+      <tr>
+        <th>Medicine</th>
+        <th>Dosage</th>
+        <th>Frequency</th>
+        <th>Duration</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ prescription.medicine_name }}</td>
+        <td>{{ prescription.dosage }}</td>
+        <td>{{ prescription.frequency }}</td>
+        <td>{{ prescription.duration }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- INSTRUCTIONS -->
+  <h3>Instructions</h3>
+  <table class="prescription-table">
+    <tr>
+      <th>Instructions</th>
+      <td>{{ prescription.instructions }}</td>
+    </tr>
+  </table>
+
+  <!-- SIGNATURE -->
+  <div class="doctor-signature">
+    <div class="signature-line">__________________________</div>
+    <strong>Doctor Signature</strong>
+    <br />
+    <span>{{ doctor.full_name }}</span>
+  </div>
+
+</div>
+
+<!-- BUTTONS - NOT PRINTED -->
+<div class="print-button" style="text-align:center;margin-bottom:16px;">
+  <button onclick="window.print()" class="btn btn-primary btn-lg">🖨️ Print Prescription</button>
+</div>
+
+<div class="back-button" style="text-align:center;">
+  <a href="{{ url_for('doctor.view_patient', id=patient.id) }}">← Back to Patient</a>
+</div>
+
+{% endblock %}

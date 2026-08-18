@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Reports & Analytics{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>📊 Reports &amp; Analytics</h1>
+  <p>System-wide hospital performance summary and metrics</p>
+</div>
+
+<!-- Hospital Overview -->
+<div class="dashboard-section">
+  <h2>🏥 Hospital Overview</h2>
+  <div class="dashboard-cards" style="grid-template-columns:repeat(4,1fr);">
+
+    <div class="card" style="border-left:4px solid #2563eb;">
+      <h3>👨‍⚕️ Patients</h3>
+      <p>{{ total_patients }}</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid #059669;">
+      <h3>🧑‍⚕️ Doctors</h3>
+      <p>{{ total_doctors }}</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid #d97706;">
+      <h3>📅 Appointments</h3>
+      <p>{{ total_appointments }}</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid #0284c7;">
+      <h3>💊 Medicines</h3>
+      <p>{{ total_medicines }}</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid #9333ea;">
+      <h3>🧪 Laboratory Tests</h3>
+      <p>{{ total_lab_tests }}</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid #0284c7;">
+      <h3>🩻 Radiology Tests</h3>
+      <p>{{ total_radiology_tests }}</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid #7c3aed;">
+      <h3>👥 Staff</h3>
+      <p>{{ total_staff }}</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Billing Summary -->
+<div class="dashboard-section">
+  <h2>💳 Billing &amp; Financial Summary</h2>
+  <div class="dashboard-cards" style="grid-template-columns:repeat(4,1fr);">
+
+    <div class="card" style="border-left:4px solid #2563eb;">
+      <h3>💳 Total Bills</h3>
+      <p>{{ total_bills }}</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid #059669;">
+      <h3>✅ Paid Bills</h3>
+      <p>{{ paid_bills }}</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid #dc2626;">
+      <h3>⏳ Pending Payments</h3>
+      <p>{{ pending_bills }}</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid #059669;background:linear-gradient(135deg,#ecfdf5,#d1fae5);">
+      <h3>💰 Total Revenue</h3>
+      <p style="color:#065f46;">₹{{ "%.2f"|format(total_revenue) }}</p>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

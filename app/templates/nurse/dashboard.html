@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Nurse Dashboard{% endblock %}
+{% block content %}
+
+<div class="dashboard-header">
+  <div>
+    <h1>Nurse Dashboard</h1>
+    <p>Welcome, <strong>{{ nurse.full_name }}</strong> 👋</p>
+    <span>Monitor ward patients and manage nursing activities</span>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="quick-actions">
+  <a href="{{ url_for('nurse.ward_patients') }}" class="btn btn-primary">👥 Ward Patients</a>
+  <a href="{{ url_for('nurse.assign_bed') }}" class="btn btn-outline">🛏️ Assign Bed</a>
+  <a href="{{ url_for('nurse.transfer_patient') }}" class="btn btn-outline">🔄 Transfer Patient</a>
+</div>
+
+<!-- Ward Overview -->
+<div class="table-card" style="margin-bottom:28px;">
+  <div class="table-card-header">
+    <h2>🏥 Ward Overview</h2>
+  </div>
+  {% if wards %}
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Ward</th>
+          <th>Type</th>
+          <th>Floor</th>
+          <th>Total Beds</th>
+          <th>Available</th>
+          <th>Occupied</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ward in wards %}
+        {% set ward_beds = ward.beds %}
+        {% set available = ward_beds | selectattr("status","equalto","Available") | list | length %}
+        {% set occupied  = ward_beds | selectattr("status","equalto","Occupied")  | list | length %}
+        <tr>
+          <td><strong>{{ ward.ward_name }}</strong></td>
+          <td>{{ ward.ward_type }}</td>
+          <td>{{ ward.floor }}</td>
+          <td>{{ ward_beds|length }}</td>
+          <td><span class="status-badge badge-success">{{ available }}</span></td>
+          <td><span class="status-badge badge-danger">{{ occupied }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div style="padding:32px;text-align:center;color:var(--clr-text-muted);">No ward is currently assigned to you.</div>
+  {% endif %}
+</div>
+
+<!-- My Information + Responsibilities -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+  <div class="info-card">
+    <div class="info-card-header"><h3>👩‍⚕️ My Information</h3></div>
+    <div class="info-card-body" style="padding:0;">
+      <table class="detail-table">
+        <tr><th>Nurse ID</th><td>{{ nurse.nurse_id }}</td></tr>
+        <tr><th>Name</th><td>{{ nurse.full_name }}</td></tr>
+        <tr><th>Department</th><td>{{ nurse.department }}</td></tr>
+        <tr><th>Qualification</th><td>{{ nurse.qualification }}</td></tr>
+        <tr><th>Experience</th><td>{{ nurse.experience }} years</td></tr>
+        <tr><th>Shift</th><td>{{ nurse.shift }}</td></tr>
+        <tr><th>Phone</th><td>{{ nurse.phone }}</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header"><h3>📋 Responsibilities</h3></div>
+    <div class="info-card-body">
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+        {% for item in ["Monitor patients in the assigned ward","Record patient vital signs","Maintain nursing notes","Administer prescribed medications","Manage patient beds","Transfer patients between beds","Perform shift handover","Assist with patient discharge"] %}
+        <li style="display:flex;align-items:center;gap:10px;font-size:13.5px;">
+          <span style="width:22px;height:22px;border-radius:50%;background:var(--clr-success-bg);color:var(--clr-success-text);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">✓</span>
+          {{ item }}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

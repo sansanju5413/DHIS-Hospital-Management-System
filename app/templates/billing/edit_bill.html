@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Edit Bill{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>✏️ Edit Bill</h1>
+  <p>Modify charges for Bill ID: {{ bill.bill_id }}</p>
+</div>
+
+<div class="form-card">
+  <h3>Bill Details</h3>
+  <form method="post">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Bill ID</label>
+        <input type="text" value="{{ bill.bill_id }}" readonly style="background:var(--clr-border-light);">
+      </div>
+
+      <div class="form-group">
+        <label for="patient_id">Patient ID</label>
+        <input type="text" id="patient_id" name="patient_id" value="{{ bill.patient_id }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="appointment_id">Appointment ID</label>
+        <input type="text" id="appointment_id" name="appointment_id" value="{{ bill.appointment_id or '' }}">
+      </div>
+
+      <div class="form-group">
+        <label for="bill_date">Bill Date</label>
+        <input type="date" id="bill_date" name="bill_date" value="{{ bill.bill_date }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="consultation_charge">Consultation Charge (₹)</label>
+        <input type="number" id="consultation_charge" name="consultation_charge" step="0.01" min="0" value="{{ bill.consultation_charge }}">
+      </div>
+
+      <div class="form-group">
+        <label for="pharmacy_charge">Pharmacy Charge (₹)</label>
+        <input type="number" id="pharmacy_charge" name="pharmacy_charge" step="0.01" min="0" value="{{ bill.pharmacy_charge }}">
+      </div>
+
+      <div class="form-group">
+        <label for="laboratory_charge">Laboratory Charge (₹)</label>
+        <input type="number" id="laboratory_charge" name="laboratory_charge" step="0.01" min="0" value="{{ bill.laboratory_charge }}">
+      </div>
+
+      <div class="form-group">
+        <label for="radiology_charge">Radiology Charge (₹)</label>
+        <input type="number" id="radiology_charge" name="radiology_charge" step="0.01" min="0" value="{{ bill.radiology_charge }}">
+      </div>
+
+      <div class="form-group">
+        <label for="other_charge">Other Charge (₹)</label>
+        <input type="number" id="other_charge" name="other_charge" step="0.01" min="0" value="{{ bill.other_charge }}">
+      </div>
+
+      <div class="form-group">
+        <label for="payment_status">Payment Status</label>
+        <select id="payment_status" name="payment_status">
+          <option value="Pending" {% if bill.payment_status == "Pending" %}selected{% endif %}>Pending</option>
+          <option value="Paid" {% if bill.payment_status == "Paid" %}selected{% endif %}>Paid</option>
+          <option value="Partially Paid" {% if bill.payment_status == "Partially Paid" %}selected{% endif %}>Partially Paid</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="payment_method">Payment Method</label>
+        <select id="payment_method" name="payment_method">
+          <option value="" {% if not bill.payment_method %}selected{% endif %}>Select Method</option>
+          <option value="Cash" {% if bill.payment_method == "Cash" %}selected{% endif %}>Cash</option>
+          <option value="Card" {% if bill.payment_method == "Card" %}selected{% endif %}>Card</option>
+          <option value="UPI" {% if bill.payment_method == "UPI" %}selected{% endif %}>UPI</option>
+          <option value="Bank Transfer" {% if bill.payment_method == "Bank Transfer" %}selected{% endif %}>Bank Transfer</option>
+        </select>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="remarks">Remarks</label>
+        <textarea id="remarks" name="remarks" rows="3">{{ bill.remarks or '' }}</textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Update Bill</button>
+      <a href="{{ url_for('billing.billing_home') }}" class="btn btn-secondary">← Back to Billing</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

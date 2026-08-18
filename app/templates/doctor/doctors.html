@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Doctors{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <h1>👨‍⚕️ Doctors</h1>
+      <p>Hospital medical staff directory and specializations</p>
+    </div>
+    <a href="{{ url_for('doctor.add_doctor') }}" class="btn btn-primary">➕ Add Doctor</a>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Doctor ID</th>
+          <th>Name</th>
+          <th>Specialization</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Experience</th>
+          <th>Qualification</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for doctor in doctors %}
+        <tr>
+          <td><strong>{{ doctor.doctor_id }}</strong></td>
+          <td>{{ doctor.full_name }}</td>
+          <td><span class="status-badge badge-info">{{ doctor.specialization }}</span></td>
+          <td>{{ doctor.phone }}</td>
+          <td>{{ doctor.email }}</td>
+          <td>{{ doctor.experience }} yrs</td>
+          <td>{{ doctor.qualification }}</td>
+          <td>
+            <div class="action-row">
+              <a href="{{ url_for('doctor.edit_doctor', id=doctor.id) }}" class="btn btn-secondary btn-sm">✏️ Edit</a>
+              <a href="{{ url_for('doctor.delete_doctor', id=doctor.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this doctor?');">🗑️ Delete</a>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" class="no-data">No Doctors Found</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

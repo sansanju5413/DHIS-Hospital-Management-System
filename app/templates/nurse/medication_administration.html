@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Medication Administration{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>💊 Medication Administration</h1>
+  <p>{{ patient.full_name }} (ID: {{ patient.patient_id }})</p>
+</div>
+
+<div class="form-card" style="margin-bottom:28px;">
+  <h3>➕ Record Medication Administration</h3>
+  <form method="POST">
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="prescription_id">Prescription</label>
+      <select id="prescription_id" name="prescription_id" required>
+        <option value="">-- Select Prescription --</option>
+        {% for prescription in prescriptions %}
+        <option value="{{ prescription.prescription_id }}">
+          {{ prescription.prescription_id }} - {{ prescription.medicine_name }} - {{ prescription.dosage }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="administration_status">Administration Status</label>
+      <select id="administration_status" name="administration_status" required>
+        <option value="Given">Given</option>
+        <option value="Not Given">Not Given</option>
+        <option value="Refused">Refused</option>
+        <option value="Held">Held</option>
+      </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom:24px;">
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes" rows="3" placeholder="Example: Medicine administered after food."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💊 Save Administration</button>
+      <a href="{{ url_for('nurse.view_patient', id=patient.id) }}" class="btn btn-secondary">← Back to Patient</a>
+    </div>
+
+  </form>
+</div>
+
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>📋 Medication Administration History</h2>
+  </div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Date &amp; Time</th>
+          <th>Prescription ID</th>
+          <th>Medicine</th>
+          <th>Dosage</th>
+          <th>Status</th>
+          <th>Nurse</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for administration in administrations %}
+        <tr>
+          <td>{{ administration.administered_at }}</td>
+          <td>{{ administration.prescription_id }}</td>
+          <td>{{ administration.medicine_name }}</td>
+          <td>{{ administration.dosage }}</td>
+          <td><span class="status-badge badge-success">{{ administration.administration_status }}</span></td>
+          <td>{{ administration.nurse_id }}</td>
+          <td>{{ administration.notes or "—" }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="no-data">No medication administration records found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Create Bill{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>💳 Create Bill</h1>
+  <p>Generate a new hospital bill</p>
+</div>
+
+<div class="form-card">
+  <h3>Bill Information</h3>
+  <form method="POST">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="patient_id">Patient ID</label>
+        <input type="text" id="patient_id" name="patient_id" required placeholder="Example: PAT001">
+      </div>
+
+      <div class="form-group">
+        <label for="appointment_id">Appointment ID</label>
+        <input type="text" id="appointment_id" name="appointment_id" placeholder="Example: AP001">
+      </div>
+
+      <div class="form-group">
+        <label for="bill_date">Bill Date</label>
+        <input type="date" id="bill_date" name="bill_date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="consultation_charge">Consultation Charge (₹)</label>
+        <input type="number" id="consultation_charge" name="consultation_charge" step="0.01" min="0" value="0">
+      </div>
+
+      <div class="form-group">
+        <label for="pharmacy_charge">Pharmacy Charge (₹)</label>
+        <input type="number" id="pharmacy_charge" name="pharmacy_charge" step="0.01" min="0" value="0">
+      </div>
+
+      <div class="form-group">
+        <label for="laboratory_charge">Laboratory Charge (₹)</label>
+        <input type="number" id="laboratory_charge" name="laboratory_charge" step="0.01" min="0" value="0">
+      </div>
+
+      <div class="form-group">
+        <label for="radiology_charge">Radiology Charge (₹)</label>
+        <input type="number" id="radiology_charge" name="radiology_charge" step="0.01" min="0" value="0">
+      </div>
+
+      <div class="form-group">
+        <label for="other_charge">Other Charge (₹)</label>
+        <input type="number" id="other_charge" name="other_charge" step="0.01" min="0" value="0">
+      </div>
+
+      <div class="form-group">
+        <label for="payment_status">Payment Status</label>
+        <select id="payment_status" name="payment_status">
+          <option value="Pending">Pending</option>
+          <option value="Paid">Paid</option>
+          <option value="Partially Paid">Partially Paid</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="payment_method">Payment Method</label>
+        <select id="payment_method" name="payment_method">
+          <option value="">-- Select Method --</option>
+          <option value="Cash">Cash</option>
+          <option value="Card">Card</option>
+          <option value="UPI">UPI</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="remarks">Remarks</label>
+        <textarea id="remarks" name="remarks" rows="3" placeholder="Optional notes or breakdown"></textarea>
+      </div>
+
+    </div>
+
+    <div style="margin-top:12px;color:var(--clr-info-text);font-size:13px;font-weight:500;">
+      ℹ️ Bill ID will be generated automatically.
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Save Bill</button>
+      <a href="{{ url_for('billing.billing_home') }}" class="btn btn-secondary">← Back to Billing</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

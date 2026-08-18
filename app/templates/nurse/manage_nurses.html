@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>👩‍⚕️ Nurse Management</h1>
+
+<hr>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+
+        <th>Nurse ID</th>
+
+        <th>Name</th>
+
+        <th>Department</th>
+
+        <th>Qualification</th>
+
+        <th>Shift</th>
+
+        <th>Assigned Ward</th>
+
+        <th>Action</th>
+
+    </tr>
+
+
+    {% for nurse in nurses %}
+
+    <tr>
+
+        <td>
+            {{ nurse.nurse_id }}
+        </td>
+
+        <td>
+            {{ nurse.full_name }}
+        </td>
+
+        <td>
+            {{ nurse.department }}
+        </td>
+
+        <td>
+            {{ nurse.qualification }}
+        </td>
+
+        <td>
+            {{ nurse.shift }}
+        </td>
+
+        <td>
+
+            {% if nurse.ward %}
+
+                {{ nurse.ward.ward_id }}
+                -
+                {{ nurse.ward.ward_name }}
+
+            {% else %}
+
+                <span style="color:red;">
+                    Not Assigned
+                </span>
+
+            {% endif %}
+
+        </td>
+
+        <td>
+
+            <a
+                href="{{ url_for(
+                    'nurse.edit_nurse',
+                    id=nurse.id
+                ) }}"
+            >
+                ✏️ Assign / Edit Ward
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% else %}
+
+    <tr>
+
+        <td colspan="7">
+            No nurses found.
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="{{ url_for('dashboard.staff_dashboard') }}">
+    ← Back to Admin Dashboard
+</a>
+{% endblock %}

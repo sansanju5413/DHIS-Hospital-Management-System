@@ -1,0 +1,47 @@
+{% extends "base.html" %} {% block content %}
+
+<h1>Appointments</h1>
+
+<hr />
+
+<br />
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Appointment ID</th>
+    <th>Patient ID</th>
+    <th>Doctor ID</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Reason</th>
+    <th>Status</th>
+  </tr>
+
+  {% if appointments %} {% for appointment in appointments %}
+
+  <tr>
+    <td>{{ appointment.appointment_id }}</td>
+
+    <td>{{ appointment.patient_id }}</td>
+
+    <td>{{ appointment.doctor_id }}</td>
+
+    <td>{{ appointment.appointment_date }}</td>
+
+    <td>{{ appointment.appointment_time }}</td>
+
+    <td>{{ appointment.reason }}</td>
+
+    <td>{{ appointment.status }}</td>
+  </tr>
+
+  {% endfor %} {% else %}
+
+  <tr>
+    <td colspan="7">No Appointments Found</td>
+  </tr>
+
+  {% endif %}
+</table>
+
+{% endblock %}

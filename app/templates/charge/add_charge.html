@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Add Charge{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>➕ Add Charge</h1>
+  <p>Define a new hospital service fee or charge item</p>
+</div>
+
+<div class="form-card">
+  <h3>Charge Configuration</h3>
+  <form method="POST">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="charge_name">Charge Name</label>
+        <input type="text" id="charge_name" name="charge_name" required placeholder="Example: General Ward Bed">
+      </div>
+
+      <div class="form-group">
+        <label for="charge_type">Charge Type</label>
+        <select id="charge_type" name="charge_type" required>
+          <option value="">-- Select Charge Type --</option>
+          <option value="Bed">Bed</option>
+          <option value="Consultation">Consultation</option>
+          <option value="Pharmacy">Pharmacy</option>
+          <option value="Laboratory">Laboratory</option>
+          <option value="Radiology">Radiology</option>
+          <option value="Procedure">Procedure</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Amount (₹)</label>
+        <input type="number" id="amount" name="amount" step="0.01" min="0" required placeholder="0.00">
+      </div>
+
+      <div class="form-group">
+        <label for="unit">Unit</label>
+        <select id="unit" name="unit" required>
+          <option value="">-- Select Unit --</option>
+          <option value="Per Day">Per Day</option>
+          <option value="Per Visit">Per Visit</option>
+          <option value="Per Test">Per Test</option>
+          <option value="Per Item">Per Item</option>
+          <option value="Per Procedure">Per Procedure</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="3" placeholder="Optional description"></textarea>
+      </div>
+
+    </div>
+
+    <div style="margin-top:12px;color:var(--clr-info-text);font-size:13px;font-weight:500;">
+      ℹ️ Charge ID will be generated automatically.
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Save Charge</button>
+      <a href="{{ url_for('charge.charge_home') }}" class="btn btn-secondary">← Back to Charge Management</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

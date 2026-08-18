@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Shift Handover{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>🔄 Shift Handover</h1>
+  <p>{{ patient.full_name }} (ID: {{ patient.patient_id }})</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="form-card" style="margin-bottom:28px;">
+  <h3>📝 Record New Handover</h3>
+  <form method="POST">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="shift">Shift</label>
+        <select id="shift" name="shift" required>
+          <option value="Morning">Morning</option>
+          <option value="Evening">Evening</option>
+          <option value="Night">Night</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="condition">Current Condition</label>
+        <input type="text" id="condition" name="condition" placeholder="Example: Patient is stable" required>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="observations">Important Observations</label>
+        <textarea id="observations" name="observations" rows="3" placeholder="Example: BP normal, temperature normal"></textarea>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="pending_care">Pending Care</label>
+        <textarea id="pending_care" name="pending_care" rows="3" placeholder="Example: Medication at 8 PM"></textarea>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="special_instructions">Special Instructions</label>
+        <textarea id="special_instructions" name="special_instructions" rows="3" placeholder="Example: Monitor SpO2 regularly"></textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Save Handover</button>
+      <a href="{{ url_for('nurse.view_patient', id=patient.id) }}" class="btn btn-secondary">← Back to Patient Care</a>
+    </div>
+
+  </form>
+</div>
+
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>📋 Previous Handover History</h2>
+  </div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Date &amp; Time</th>
+          <th>Nurse</th>
+          <th>Shift</th>
+          <th>Condition</th>
+          <th>Observations</th>
+          <th>Pending Care</th>
+          <th>Special Instructions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for handover in handovers %}
+        <tr>
+          <td>{{ handover.handover_time }}</td>
+          <td>{{ handover.nurse_id }}</td>
+          <td>{{ handover.shift }}</td>
+          <td>{{ handover.condition }}</td>
+          <td>{{ handover.observations or "—" }}</td>
+          <td>{{ handover.pending_care or "—" }}</td>
+          <td>{{ handover.special_instructions or "—" }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="no-data">No previous handovers found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

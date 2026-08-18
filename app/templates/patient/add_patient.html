@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Add Patient{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>➕ Add Patient</h1>
+  <p>Register a new patient record in the DHIS database</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="form-card">
+  <h3>👤 Patient Details</h3>
+  <form method="POST">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="full_name">Full Name</label>
+        <input type="text" id="full_name" name="full_name" required placeholder="Full Name">
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" min="1" max="120" required placeholder="Age">
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender" required>
+          <option value="">-- Select Gender --</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" name="phone" maxlength="15" required placeholder="Phone Number">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="Email Address">
+      </div>
+
+      <div class="form-group">
+        <label for="blood_group">Blood Group</label>
+        <select id="blood_group" name="blood_group">
+          <option value="">-- Select Blood Group --</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+        </select>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3" placeholder="Residential Address"></textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Register Patient</button>
+      <a href="{{ url_for('patient.patients') }}" class="btn btn-secondary">← Back to Patients</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

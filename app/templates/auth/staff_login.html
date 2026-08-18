@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHIS — Staff Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+<div class="login-wrapper">
+
+    <!-- Brand Panel -->
+    <div class="login-brand">
+        <div class="login-brand-logo">
+            <span>⚕ DHIS</span>
+        </div>
+        <p class="login-brand-tagline">Digital Hospital Information System<br>Integrated healthcare management for modern hospitals.</p>
+        <ul class="login-brand-features">
+            <li>Patient &amp; Appointment Management</li>
+            <li>Clinical &amp; Laboratory Workflows</li>
+            <li>Pharmacy &amp; Billing Integration</li>
+            <li>Role-Based Secure Access</li>
+        </ul>
+    </div>
+
+    <!-- Form Panel -->
+    <div class="login-container">
+
+        <h1>Welcome back</h1>
+        <h2>Sign in to your staff account</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="login-flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <div class="login-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="login-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit">Sign In</button>
+
+        </form>
+
+        <div class="login-footer">
+            <a href="{{ url_for('auth.patient_login') }}">Patient? Sign in here →</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

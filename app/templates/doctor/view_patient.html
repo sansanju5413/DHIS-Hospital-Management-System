@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Patient Details — {{ patient.full_name }}{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>👤 Patient Details</h1>
+  <p>{{ patient.full_name }} (ID: {{ patient.patient_id }})</p>
+</div>
+
+<!-- INFO CARD -->
+<div class="info-card" style="margin-bottom:28px;">
+  <div class="info-card-header"><h3>General Information</h3></div>
+  <div class="info-card-body">
+    <div class="info-grid">
+      <div class="info-item"><span class="info-label">Patient ID</span><span class="info-value">{{ patient.patient_id }}</span></div>
+      <div class="info-item"><span class="info-label">Full Name</span><span class="info-value">{{ patient.full_name }}</span></div>
+      <div class="info-item"><span class="info-label">Age</span><span class="info-value">{{ patient.age }}</span></div>
+      <div class="info-item"><span class="info-label">Gender</span><span class="info-value">{{ patient.gender }}</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIONS -->
+<div class="quick-actions" style="margin-bottom:28px;">
+  <a href="{{ url_for('doctor.prescribe_medicine', id=patient.id) }}" class="btn btn-primary">💊 Prescribe Medicine</a>
+  <a href="{{ url_for('doctor.order_diagnostic_test', id=patient.id) }}" class="btn btn-info">🧪 Order Diagnostic Test</a>
+  <a href="{{ url_for('doctor.request_admission', id=patient.id) }}" class="btn btn-warning">🏥 Request Admission</a>
+</div>
+
+<!-- PRESCRIPTIONS -->
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>💊 Prescriptions</h2>
+  </div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Medicine</th>
+          <th>Dosage</th>
+          <th>Frequency</th>
+          <th>Duration</th>
+          <th>Instructions</th>
+          <th>Prescribed Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if prescriptions %}
+          {% for prescription in prescriptions %}
+          <tr>
+            <td><strong>{{ prescription.medicine_name }}</strong></td>
+            <td>{{ prescription.dosage }}</td>
+            <td>{{ prescription.frequency }}</td>
+            <td>{{ prescription.duration }}</td>
+            <td>{{ prescription.instructions }}</td>
+            <td>{{ prescription.prescribed_date }}</td>
+            <td>
+              {% if prescription.status == "Dispensed" %}
+                <span class="status-badge status-dispensed">✓ Dispensed</span>
+              {% else %}
+                <span class="status-badge status-prescribed">● {{ prescription.status }}</span>
+              {% endif %}
+            </td>
+            <td>
+              <a href="{{ url_for('doctor.view_prescription', id=prescription.id) }}" class="btn btn-info btn-sm">👁 View</a>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="8" class="no-data">No prescriptions found.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DIAGNOSTIC TESTS -->
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>🧪 Diagnostic Tests &amp; Results</h2>
+  </div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Test ID</th>
+          <th>Test Name</th>
+          <th>Department</th>
+          <th>Test Type</th>
+          <th>Test Date</th>
+          <th>Result</th>
+          <th>Status</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if laboratory_tests %}
+          {% for test in laboratory_tests %}
+          <tr>
+            <td><strong>{{ test.test_id }}</strong></td>
+            <td>{{ test.test_name }}</td>
+            <td>{{ test.department }}</td>
+            <td><span class="status-badge badge-info">{{ test.test_type }}</span></td>
+            <td>{{ test.test_date }}</td>
+            <td>{% if test.result %}{{ test.result }}{% else %}<span style="color:var(--clr-text-muted);">Result not available</span>{% endif %}</td>
+            <td>
+              {% if test.status == "Completed" %}
+                <span class="status-badge badge-success">Completed</span>
+              {% else %}
+                <span class="status-badge badge-warning">{{ test.status }}</span>
+              {% endif %}
+            </td>
+            <td>{{ test.remarks or "—" }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="8" class="no-data">No diagnostic tests found.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="back-button">
+  <a href="{{ url_for('doctor.doctor_patients') }}">← Back to My Patients</a>
+</div>
+
+{% endblock %}

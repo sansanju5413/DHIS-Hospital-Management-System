@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Doctor Availability{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>🩺 Doctor Availability</h1>
+  <p>Configure weekly consultation schedules for doctors</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="form-card" style="margin-bottom:24px;">
+  <form method="GET">
+    <div class="form-group" style="max-width:400px;">
+      <label for="doc_select">Select Doctor</label>
+      <select id="doc_select" name="doctor_id" onchange="this.form.submit()" required>
+        <option value="">-- Select Doctor --</option>
+        {% for doctor in doctors %}
+        <option value="{{ doctor.doctor_id }}" {% if selected_doctor and selected_doctor.doctor_id == doctor.doctor_id %}selected{% endif %}>
+          {{ doctor.doctor_id }} - {{ doctor.full_name }} - {{ doctor.specialization }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+  </form>
+</div>
+
+{% if selected_doctor %}
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>{{ selected_doctor.full_name }} <span style="font-size:14px;color:var(--clr-text-muted);font-weight:400;">(ID: {{ selected_doctor.doctor_id }})</span></h2>
+  </div>
+
+  <form method="POST" style="padding:20px;">
+    <input type="hidden" name="doctor_id" value="{{ selected_doctor.doctor_id }}">
+
+    <div class="table-container" style="box-shadow:none;border:1px solid var(--clr-border);">
+      <table class="dhis-table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Available</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% set days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] %}
+          {% for day in days %}
+          {% set schedule = schedules | selectattr("day_of_week", "equalto", day) | first %}
+          <tr>
+            <td><strong>{{ day }}</strong></td>
+            <td>
+              <input type="checkbox" name="available_{{ day }}" {% if schedule and schedule.is_available %}checked{% endif %} style="width:18px;height:18px;cursor:pointer;">
+            </td>
+            <td>
+              <input type="time" name="start_{{ day }}" value="{% if schedule and schedule.start_time %}{{ schedule.start_time.strftime('%H:%M') }}{% endif %}" style="padding:6px 10px;border:1px solid var(--clr-border);border-radius:4px;">
+            </td>
+            <td>
+              <input type="time" name="end_{{ day }}" value="{% if schedule and schedule.end_time %}{{ schedule.end_time.strftime('%H:%M') }}{% endif %}" style="padding:6px 10px;border:1px solid var(--clr-border);border-radius:4px;">
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:20px;">
+      <button type="submit" class="btn btn-primary">💾 Save Availability</button>
+    </div>
+  </form>
+
+  {% if success %}
+  <div class="flash-message success" style="margin:20px;">
+    <strong>✅ {{ success }}</strong>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="back-button">
+  <a href="{{ url_for('receptionist.receptionist_dashboard') }}">← Back to Receptionist Dashboard</a>
+</div>
+
+{% endblock %}

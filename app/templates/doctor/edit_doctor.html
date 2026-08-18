@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Edit Doctor{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>✏️ Edit Doctor</h1>
+  <p>Update doctor details for {{ doctor.full_name }} (ID: {{ doctor.doctor_id }})</p>
+</div>
+
+<div class="form-card">
+  <h3>Doctor Information</h3>
+  <form method="post">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="doctor_id">Doctor ID</label>
+        <input type="text" id="doctor_id" name="doctor_id" value="{{ doctor.doctor_id }}">
+      </div>
+
+      <div class="form-group">
+        <label for="full_name">Full Name</label>
+        <input type="text" id="full_name" name="full_name" value="{{ doctor.full_name }}">
+      </div>
+
+      <div class="form-group">
+        <label for="specialization">Specialization</label>
+        <input type="text" id="specialization" name="specialization" value="{{ doctor.specialization }}">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" name="phone" value="{{ doctor.phone }}">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ doctor.email }}">
+      </div>
+
+      <div class="form-group">
+        <label for="experience">Experience (Years)</label>
+        <input type="number" id="experience" name="experience" value="{{ doctor.experience }}">
+      </div>
+
+      <div class="form-group">
+        <label for="qualification">Qualification</label>
+        <input type="text" id="qualification" name="qualification" value="{{ doctor.qualification }}">
+      </div>
+
+      <div class="form-group">
+        <label for="consultation_fee">Consultation Fee (₹)</label>
+        <input type="number" id="consultation_fee" name="consultation_fee" value="{{ doctor.consultation_fee }}" min="0" step="0.01" required>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Update Doctor</button>
+      <a href="{{ url_for('doctor.doctors') }}" class="btn btn-secondary">← Back to Doctors</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

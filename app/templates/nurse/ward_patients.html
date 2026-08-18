@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Ward Patients{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>👥 Ward Patients</h1>
+  <p>{{ nurse.ward.ward_name if nurse.ward else "No Ward Assigned" }}</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <p>{{ error }}</p>
+</div>
+{% elif patients %}
+<div class="table-card">
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Patient ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Blood Group</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for patient in patients %}
+        <tr>
+          <td><strong>{{ patient.patient_id }}</strong></td>
+          <td>{{ patient.full_name }}</td>
+          <td>{{ patient.age }}</td>
+          <td>{{ patient.gender }}</td>
+          <td><span class="status-badge badge-info">{{ patient.blood_group or "—" }}</span></td>
+          <td>
+            <a href="{{ url_for('nurse.view_patient', id=patient.id) }}" class="btn btn-primary btn-sm">👁 View Patient</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="table-card" style="padding:40px;text-align:center;color:var(--clr-text-muted);">
+  No patients are currently assigned to your ward.
+</div>
+{% endif %}
+
+{% endblock %}

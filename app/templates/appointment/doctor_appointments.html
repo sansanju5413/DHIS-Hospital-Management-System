@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}My Appointments{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>📅 My Appointments</h1>
+  <p>Only receptionist-confirmed appointments are listed here</p>
+</div>
+
+<div class="table-card">
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Appt ID</th>
+          <th>Patient ID</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if appointments %}
+          {% for appointment in appointments %}
+          <tr>
+            <td><strong>{{ appointment.appointment_id }}</strong></td>
+            <td>{{ appointment.patient_id }}</td>
+            <td>{{ appointment.appointment_date }}</td>
+            <td>{{ appointment.appointment_time }}</td>
+            <td>{{ appointment.reason or "—" }}</td>
+            <td><span class="status-badge badge-success">✅ {{ appointment.status }}</span></td>
+            <td>
+              {% if appointment.status == "Confirmed" %}
+                <a href="{{ url_for('appointment.complete_consultation', id=appointment.id) }}" class="btn btn-success btn-sm" onclick="return confirm('Confirm that the consultation has been completed?');">✅ Complete Consultation</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="7" class="no-data">No confirmed appointments found.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

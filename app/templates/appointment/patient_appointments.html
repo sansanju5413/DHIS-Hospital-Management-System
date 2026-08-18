@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}My Appointments{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <h1>📋 My Appointments</h1>
+      <p>View your scheduled and past hospital appointments</p>
+    </div>
+    <a href="{{ url_for('appointment.patient_book_appointment') }}" class="btn btn-primary">➕ Book Appointment</a>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Appt ID</th>
+          <th>Doctor ID</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for appointment in appointments %}
+        <tr>
+          <td><strong>{{ appointment.appointment_id }}</strong></td>
+          <td>{{ appointment.doctor_id }}</td>
+          <td>{{ appointment.appointment_date }}</td>
+          <td>{{ appointment.appointment_time }}</td>
+          <td>{{ appointment.reason or "—" }}</td>
+          <td>
+            {% set s = appointment.status %}
+            {% if s == "Confirmed" %}<span class="status-badge badge-success">✅ {{ s }}</span>
+            {% elif s in ["Pending", "Awaiting Patient Confirmation"] %}<span class="status-badge badge-warning">⏳ {{ s }}</span>
+            {% elif s in ["Cancelled", "Rejected"] %}<span class="status-badge badge-danger">❌ {{ s }}</span>
+            {% elif s == "Completed" %}<span class="status-badge badge-neutral">✔ {{ s }}</span>
+            {% else %}<span class="status-badge badge-info">{{ s }}</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="action-row">
+              {% if appointment.status == "Awaiting Patient Confirmation" %}
+                <a href="{{ url_for('appointment.patient_confirm_appointment', id=appointment.id) }}" class="btn btn-success btn-sm">✅ Confirm</a>
+                <a href="{{ url_for('appointment.patient_cancel_appointment', id=appointment.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to cancel this appointment?');">❌ Cancel</a>
+              {% elif appointment.status in ["Pending", "Confirmed"] %}
+                <a href="{{ url_for('appointment.patient_cancel_appointment', id=appointment.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to cancel this appointment?');">❌ Cancel</a>
+              {% elif appointment.status == "Completed" %}
+                <span style="color:var(--clr-success);font-weight:600;font-size:13px;">✔ Completed</span>
+              {% elif appointment.status == "Cancelled" %}
+                <span style="color:var(--clr-danger);font-weight:600;font-size:13px;">❌ Cancelled</span>
+              {% elif appointment.status == "Rejected" %}
+                <span style="color:var(--clr-danger);font-weight:600;font-size:13px;">❌ Rejected</span>
+              {% else %}
+                —
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="no-data">No appointments found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="back-button">
+  <a href="{{ url_for('patient.patient_dashboard') }}">← Back to Dashboard</a>
+</div>
+
+{% endblock %}

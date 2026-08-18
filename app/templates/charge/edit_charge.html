@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Edit Charge{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>✏️ Edit Charge</h1>
+  <p>Update charge ID: {{ charge.charge_id }}</p>
+</div>
+
+<div class="form-card">
+  <h3>Charge Configuration</h3>
+  <form method="POST">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Charge ID</label>
+        <input type="text" value="{{ charge.charge_id }}" readonly style="background:var(--clr-border-light);">
+      </div>
+
+      <div class="form-group">
+        <label for="charge_name">Charge Name</label>
+        <input type="text" id="charge_name" name="charge_name" value="{{ charge.charge_name }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="charge_type">Charge Type</label>
+        <select id="charge_type" name="charge_type" required>
+          <option value="Bed" {% if charge.charge_type == "Bed" %}selected{% endif %}>Bed</option>
+          <option value="Consultation" {% if charge.charge_type == "Consultation" %}selected{% endif %}>Consultation</option>
+          <option value="Pharmacy" {% if charge.charge_type == "Pharmacy" %}selected{% endif %}>Pharmacy</option>
+          <option value="Laboratory" {% if charge.charge_type == "Laboratory" %}selected{% endif %}>Laboratory</option>
+          <option value="Radiology" {% if charge.charge_type == "Radiology" %}selected{% endif %}>Radiology</option>
+          <option value="Procedure" {% if charge.charge_type == "Procedure" %}selected{% endif %}>Procedure</option>
+          <option value="Other" {% if charge.charge_type == "Other" %}selected{% endif %}>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Amount (₹)</label>
+        <input type="number" id="amount" name="amount" step="0.01" min="0" value="{{ charge.amount }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="unit">Unit</label>
+        <select id="unit" name="unit" required>
+          <option value="Per Day" {% if charge.unit == "Per Day" %}selected{% endif %}>Per Day</option>
+          <option value="Per Visit" {% if charge.unit == "Per Visit" %}selected{% endif %}>Per Visit</option>
+          <option value="Per Test" {% if charge.unit == "Per Test" %}selected{% endif %}>Per Test</option>
+          <option value="Per Item" {% if charge.unit == "Per Item" %}selected{% endif %}>Per Item</option>
+          <option value="Per Procedure" {% if charge.unit == "Per Procedure" %}selected{% endif %}>Per Procedure</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="Active" {% if charge.status == "Active" %}selected{% endif %}>Active</option>
+          <option value="Inactive" {% if charge.status == "Inactive" %}selected{% endif %}>Inactive</option>
+        </select>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="3">{{ charge.description or "" }}</textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Update Charge</button>
+      <a href="{{ url_for('charge.charge_home') }}" class="btn btn-secondary">← Back to Charge Management</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

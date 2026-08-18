@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Nursing Notes{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>📝 Nursing Notes</h1>
+  <p>{{ patient.full_name }} (ID: {{ patient.patient_id }})</p>
+</div>
+
+<div class="form-card" style="margin-bottom:28px;">
+  <h3>➕ Add Nursing Note</h3>
+  <form method="POST">
+    <div class="form-group" style="margin-bottom:20px;">
+      <label for="note">Nursing Note</label>
+      <textarea id="note" name="note" rows="4" placeholder="Example: Patient is resting comfortably. Vital signs stable." required></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">📝 Save Nursing Note</button>
+      <a href="{{ url_for('nurse.view_patient', id=patient.id) }}" class="btn btn-secondary">← Back to Patient</a>
+    </div>
+  </form>
+</div>
+
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>📋 Nursing Note History</h2>
+  </div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Date &amp; Time</th>
+          <th>Nurse ID</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for nursing_note in notes %}
+        <tr>
+          <td>{{ nursing_note.recorded_at }}</td>
+          <td>{{ nursing_note.nurse_id }}</td>
+          <td>{{ nursing_note.note }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="3" class="no-data">No nursing notes recorded yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

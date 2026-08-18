@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Prescribe Medicine{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>💊 Prescribe Medicine</h1>
+  <p>Prescribe medications for {{ patient.full_name }} (ID: {{ patient.patient_id }})</p>
+</div>
+
+<div class="form-card" style="max-width:650px;">
+  <h3>Prescription Details</h3>
+  <form method="POST">
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="medicine_id">Medicine</label>
+      <select id="medicine_id" name="medicine_id" required>
+        <option value="">-- Select Medicine --</option>
+        {% for medicine in medicines %}
+        <option value="{{ medicine.id }}">
+          {{ medicine.medicine_name }} - {{ medicine.category }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-grid" style="margin-bottom:16px;">
+      <div class="form-group">
+        <label for="dosage">Dosage</label>
+        <input type="text" id="dosage" name="dosage" placeholder="Example: 500 mg" required>
+      </div>
+
+      <div class="form-group">
+        <label for="frequency">Frequency</label>
+        <select id="frequency" name="frequency" required>
+          <option value="">-- Select Frequency --</option>
+          <option value="Once daily">Once daily</option>
+          <option value="Twice daily">Twice daily</option>
+          <option value="Thrice daily">Thrice daily</option>
+          <option value="As needed">As needed</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="duration">Duration</label>
+        <input type="text" id="duration" name="duration" placeholder="Example: 7 days" required>
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" min="1" placeholder="Example: 14" required>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:24px;">
+      <label for="instructions">Instructions</label>
+      <textarea id="instructions" name="instructions" rows="3" placeholder="Example: Take after food"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💊 Save Prescription</button>
+      <a href="{{ url_for('doctor.view_patient', id=patient.id) }}" class="btn btn-secondary">← Back to Patient</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

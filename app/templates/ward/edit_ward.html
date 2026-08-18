@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Edit Ward{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>✏️ Edit Ward</h1>
+  <p>Update ward ID: {{ ward.ward_id }}</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="form-card">
+  <h3>Ward Configuration</h3>
+  <form method="POST">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="ward_id">Ward ID</label>
+        <input type="text" id="ward_id" name="ward_id" value="{{ ward.ward_id }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ward_name">Ward Name</label>
+        <input type="text" id="ward_name" name="ward_name" value="{{ ward.ward_name }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ward_type">Ward Type</label>
+        <select id="ward_type" name="ward_type" required>
+          <option value="General" {% if ward.ward_type == "General" %}selected{% endif %}>General</option>
+          <option value="ICU" {% if ward.ward_type == "ICU" %}selected{% endif %}>ICU</option>
+          <option value="Emergency" {% if ward.ward_type == "Emergency" %}selected{% endif %}>Emergency</option>
+          <option value="Pediatric" {% if ward.ward_type == "Pediatric" %}selected{% endif %}>Pediatric</option>
+          <option value="Maternity" {% if ward.ward_type == "Maternity" %}selected{% endif %}>Maternity</option>
+          <option value="Surgical" {% if ward.ward_type == "Surgical" %}selected{% endif %}>Surgical</option>
+          <option value="Private" {% if ward.ward_type == "Private" %}selected{% endif %}>Private</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="floor">Floor</label>
+        <input type="text" id="floor" name="floor" value="{{ ward.floor or '' }}">
+      </div>
+
+      <div class="form-group">
+        <label for="number_of_beds">Number of Beds</label>
+        <input type="number" id="number_of_beds" name="number_of_beds" value="{{ ward.number_of_beds }}" min="1" required>
+        <small style="color:var(--clr-text-muted);">Currently {{ number_of_beds }} bed(s) exist in this ward.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="Active" {% if ward.status == "Active" %}selected{% endif %}>Active</option>
+          <option value="Inactive" {% if ward.status == "Inactive" %}selected{% endif %}>Inactive</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Update Ward</button>
+      <a href="{{ url_for('ward.ward_home') }}" class="btn btn-secondary">← Back to Ward Management</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

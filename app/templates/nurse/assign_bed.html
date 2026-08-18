@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Assign Patient to Bed{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>🛏️ Assign Patient to Bed</h1>
+  <p>Select an admitted patient and allocate an available bed</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="form-card" style="max-width:550px;">
+  <h3>Bed Allocation</h3>
+  <form method="POST">
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="patient_id">Patient</label>
+      <select id="patient_id" name="patient_id" required>
+        <option value="">-- Select Patient --</option>
+        {% for patient in patients %}
+        <option value="{{ patient.patient_id }}">
+          {{ patient.patient_id }} - {{ patient.full_name }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom:24px;">
+      <label for="bed_id">Available Bed</label>
+      <select id="bed_id" name="bed_id" required>
+        <option value="">-- Select Bed --</option>
+        {% for bed in beds %}
+        <option value="{{ bed.id }}">
+          {{ bed.ward.ward_name }} - Bed {{ bed.bed_number }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">🛏️ Assign Bed</button>
+      <a href="{{ url_for('nurse.nurse_dashboard') }}" class="btn btn-secondary">← Back to Nurse Dashboard</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

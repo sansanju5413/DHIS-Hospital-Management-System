@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Add Ward{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>➕ Add Ward</h1>
+  <p>Create a new hospital ward</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="form-card">
+  <h3>Ward Configuration</h3>
+  <form method="POST">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="ward_id">Ward ID</label>
+        <input type="text" id="ward_id" name="ward_id" placeholder="Example: WARD005" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ward_name">Ward Name</label>
+        <input type="text" id="ward_name" name="ward_name" placeholder="Example: Pediatric Ward" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ward_type">Ward Type</label>
+        <select id="ward_type" name="ward_type" required>
+          <option value="">-- Select Ward Type --</option>
+          <option value="General">General</option>
+          <option value="ICU">ICU</option>
+          <option value="Emergency">Emergency</option>
+          <option value="Pediatric">Pediatric</option>
+          <option value="Maternity">Maternity</option>
+          <option value="Surgical">Surgical</option>
+          <option value="Private">Private</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="floor">Floor</label>
+        <input type="text" id="floor" name="floor" placeholder="Example: 2nd Floor">
+      </div>
+
+      <div class="form-group">
+        <label for="number_of_beds">Number of Beds</label>
+        <input type="number" id="number_of_beds" name="number_of_beds" min="1" required placeholder="Example: 10">
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Save Ward</button>
+      <a href="{{ url_for('ward.ward_home') }}" class="btn btn-secondary">← Back to Ward Management</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

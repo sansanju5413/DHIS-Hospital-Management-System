@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}Patient Care Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>👤 Patient Care Dashboard</h1>
+  <p>{{ patient.full_name }} (ID: {{ patient.patient_id }})</p>
+</div>
+
+<!-- PATIENT + BED INFO CARDS -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;">
+
+  <div class="info-card">
+    <div class="info-card-header"><h3>👤 Patient Information</h3></div>
+    <div class="info-card-body" style="padding:0;">
+      <table class="detail-table">
+        <tr><th>Patient ID</th><td>{{ patient.patient_id }}</td></tr>
+        <tr><th>Full Name</th><td>{{ patient.full_name }}</td></tr>
+        <tr><th>Age</th><td>{{ patient.age }}</td></tr>
+        <tr><th>Gender</th><td>{{ patient.gender }}</td></tr>
+        <tr><th>Phone</th><td>{{ patient.phone }}</td></tr>
+        <tr><th>Blood Group</th><td>{{ patient.blood_group or "—" }}</td></tr>
+        <tr><th>Address</th><td>{{ patient.address or "—" }}</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header"><h3>🛏️ Current Bed</h3></div>
+    <div class="info-card-body" style="padding:0;">
+      {% if bed %}
+      <table class="detail-table">
+        <tr><th>Bed ID</th><td>{{ bed.bed_id }}</td></tr>
+        <tr><th>Bed Number</th><td>{{ bed.bed_number }}</td></tr>
+        <tr><th>Ward</th><td>{{ bed.ward.ward_name }}</td></tr>
+        <tr><th>Ward Type</th><td>{{ bed.ward.ward_type }}</td></tr>
+        <tr><th>Floor</th><td>{{ bed.ward.floor or "—" }}</td></tr>
+        <tr><th>Assigned Nurse</th><td>{{ bed.assigned_nurse_id or "—" }}</td></tr>
+        <tr><th>Status</th><td><span class="status-badge badge-danger">{{ bed.status }}</span></td></tr>
+      </table>
+      {% else %}
+      <div style="padding:24px;color:var(--clr-text-muted);font-weight:600;">
+        This patient is not currently assigned to a bed.
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+<!-- CARE ACTIONS -->
+<div class="info-card" style="margin-bottom:28px;">
+  <div class="info-card-header"><h3>⚕️ Patient Care Actions</h3></div>
+  <div class="info-card-body">
+    <div class="quick-actions">
+      <a href="{{ url_for('nurse.record_vitals', patient_id=patient.id) }}" class="btn btn-primary">🩺 Record Vital Signs</a>
+      <a href="{{ url_for('nurse.nursing_notes', patient_id=patient.id) }}" class="btn btn-info">📝 Nursing Notes</a>
+      <a href="{{ url_for('nurse.medication_administration', patient_id=patient.id) }}" class="btn btn-success">💉 Medication Admin</a>
+      <a href="{{ url_for('nurse.shift_handover', patient_id=patient.id) }}" class="btn btn-outline">🔄 Shift Handover</a>
+      <a href="{{ url_for('nurse.discharge_patient', patient_id=patient.id) }}" class="btn btn-danger">🏥 Discharge Patient</a>
+    </div>
+  </div>
+</div>
+
+<!-- VITALS HISTORY -->
+<div class="table-card">
+  <div class="table-card-header"><h2>🩺 Vital Signs History</h2></div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr><th>Date &amp; Time</th><th>BP</th><th>Temp</th><th>Pulse</th><th>Resp Rate</th><th>SpO₂</th><th>Nurse</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        {% for vital in vital_signs %}
+        <tr>
+          <td>{{ vital.recorded_at }}</td>
+          <td>{{ vital.blood_pressure }}</td>
+          <td>{{ vital.temperature }}</td>
+          <td>{{ vital.pulse_rate }}</td>
+          <td>{{ vital.respiratory_rate }}</td>
+          <td>{{ vital.spo2 }}</td>
+          <td>{{ vital.nurse_id }}</td>
+          <td>{{ vital.notes or "—" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="no-data">No vital signs recorded.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- NURSING NOTES -->
+<div class="table-card">
+  <div class="table-card-header"><h2>📝 Nursing Notes</h2></div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr><th>Date &amp; Time</th><th>Nurse</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        {% for note in notes %}
+        <tr>
+          <td>{{ note.recorded_at }}</td>
+          <td>{{ note.nurse_id }}</td>
+          <td>{{ note.note }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="no-data">No nursing notes found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PRESCRIPTIONS -->
+<div class="table-card">
+  <div class="table-card-header"><h2>💊 Prescriptions</h2></div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr><th>Rx ID</th><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Qty</th><th>Instructions</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for prescription in prescriptions %}
+        <tr>
+          <td><strong>{{ prescription.prescription_id }}</strong></td>
+          <td>{{ prescription.medicine_name }}</td>
+          <td>{{ prescription.dosage }}</td>
+          <td>{{ prescription.frequency }}</td>
+          <td>{{ prescription.duration }}</td>
+          <td>{{ prescription.quantity }}</td>
+          <td>{{ prescription.instructions or "—" }}</td>
+          <td>
+            {% if prescription.status == 'Dispensed' %}<span class="status-badge status-dispensed">✓ Dispensed</span>
+            {% else %}<span class="status-badge status-prescribed">● Prescribed</span>{% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="no-data">No prescriptions found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MEDICATION ADMIN -->
+<div class="table-card">
+  <div class="table-card-header"><h2>💉 Medication Administration History</h2></div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr><th>Date &amp; Time</th><th>Rx ID</th><th>Medicine</th><th>Dosage</th><th>Status</th><th>Nurse</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        {% for administration in administrations %}
+        <tr>
+          <td>{{ administration.administered_at }}</td>
+          <td>{{ administration.prescription_id }}</td>
+          <td>{{ administration.medicine_name }}</td>
+          <td>{{ administration.dosage }}</td>
+          <td><span class="status-badge badge-success">{{ administration.administration_status }}</span></td>
+          <td>{{ administration.nurse_id }}</td>
+          <td>{{ administration.notes or "—" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="no-data">No medication administration records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="back-button">
+  <a href="{{ url_for('nurse.nurse_dashboard') }}">← Back to Nurse Dashboard</a>
+</div>
+
+{% endblock %}

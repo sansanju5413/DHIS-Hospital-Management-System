@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Patient Vital Signs{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>🩺 Patient Vital Signs</h1>
+  <p>{{ patient.full_name }} (ID: {{ patient.patient_id }})</p>
+</div>
+
+<div class="form-card" style="margin-bottom:28px;">
+  <h3>➕ Record New Vital Signs</h3>
+  <form method="POST">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="blood_pressure">Blood Pressure</label>
+        <input type="text" id="blood_pressure" name="blood_pressure" placeholder="Example: 120/80" required>
+      </div>
+
+      <div class="form-group">
+        <label for="temperature">Temperature (°F)</label>
+        <input type="number" id="temperature" name="temperature" step="0.1" placeholder="Example: 98.6" required>
+      </div>
+
+      <div class="form-group">
+        <label for="pulse_rate">Pulse Rate (bpm)</label>
+        <input type="number" id="pulse_rate" name="pulse_rate" min="0" placeholder="Example: 72" required>
+      </div>
+
+      <div class="form-group">
+        <label for="respiratory_rate">Respiratory Rate</label>
+        <input type="number" id="respiratory_rate" name="respiratory_rate" min="0" placeholder="Example: 18" required>
+      </div>
+
+      <div class="form-group">
+        <label for="spo2">SpO₂ (%)</label>
+        <input type="number" id="spo2" name="spo2" step="0.1" min="0" max="100" placeholder="Example: 98" required>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Example: Patient is stable."></textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">🩺 Save Vital Signs</button>
+      <a href="{{ url_for('nurse.view_patient', id=patient.id) }}" class="btn btn-secondary">← Back to Patient</a>
+    </div>
+
+  </form>
+</div>
+
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>📋 Previous Vital Signs</h2>
+  </div>
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Date &amp; Time</th>
+          <th>Blood Pressure</th>
+          <th>Temperature</th>
+          <th>Pulse</th>
+          <th>Respiratory Rate</th>
+          <th>SpO₂</th>
+          <th>Nurse</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for vital in vital_signs %}
+        <tr>
+          <td>{{ vital.recorded_at }}</td>
+          <td>{{ vital.blood_pressure }}</td>
+          <td>{{ vital.temperature }} °F</td>
+          <td>{{ vital.pulse_rate }} bpm</td>
+          <td>{{ vital.respiratory_rate }}</td>
+          <td>{{ vital.spo2 }} %</td>
+          <td>{{ vital.nurse_id }}</td>
+          <td>{{ vital.notes or "—" }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" class="no-data">No vital signs recorded yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

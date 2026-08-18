@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Edit Admission{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>✏️ Edit Admission</h1>
+  <p>Update admission ID: {{ admission.admission_id }}</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="form-card">
+  <h3>Admission Details</h3>
+  <form method="POST">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Admission ID</label>
+        <input type="text" value="{{ admission.admission_id }}" readonly style="background:var(--clr-border-light);cursor:not-allowed;">
+      </div>
+
+      <div class="form-group">
+        <label for="patient_id">Patient</label>
+        <select id="patient_id" name="patient_id" required>
+          {% for patient in patients %}
+          <option value="{{ patient.patient_id }}" {% if patient.patient_id == admission.patient_id %}selected{% endif %}>
+            {{ patient.patient_id }} - {{ patient.full_name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="doctor_id">Doctor</label>
+        <select id="doctor_id" name="doctor_id">
+          <option value="">-- Select Doctor --</option>
+          {% for doctor in doctors %}
+          <option value="{{ doctor.doctor_id }}" {% if doctor.doctor_id == admission.doctor_id %}selected{% endif %}>
+            {{ doctor.doctor_id }} - {{ doctor.full_name }} - {{ doctor.specialization }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="admission_type">Admission Type</label>
+        <select id="admission_type" name="admission_type" required>
+          <option value="General" {% if admission.admission_type == "General" %}selected{% endif %}>General</option>
+          <option value="Emergency" {% if admission.admission_type == "Emergency" %}selected{% endif %}>Emergency</option>
+          <option value="ICU" {% if admission.admission_type == "ICU" %}selected{% endif %}>ICU</option>
+          <option value="Surgical" {% if admission.admission_type == "Surgical" %}selected{% endif %}>Surgical</option>
+          <option value="Observation" {% if admission.admission_type == "Observation" %}selected{% endif %}>Observation</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="Admitted" {% if admission.status == "Admitted" %}selected{% endif %}>Admitted</option>
+          <option value="Discharged" {% if admission.status == "Discharged" %}selected{% endif %}>Discharged</option>
+        </select>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="reason">Reason</label>
+        <textarea id="reason" name="reason" rows="3" required>{{ admission.reason }}</textarea>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="remarks">Remarks</label>
+        <textarea id="remarks" name="remarks" rows="3">{{ admission.remarks or "" }}</textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Update Admission</button>
+      <a href="{{ url_for('admission.admission_home') }}" class="btn btn-secondary">← Back to Admissions</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

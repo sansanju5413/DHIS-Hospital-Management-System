@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>👩‍⚕️ Assign Nurse to Ward</h1>
+
+<hr>
+
+{% if error %}
+
+<p style="color:red;">
+
+    <strong>
+        {{ error }}
+    </strong>
+
+</p>
+
+{% endif %}
+
+
+<h2>👤 Nurse Information</h2>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+
+        <th>Nurse ID</th>
+
+        <td>
+            {{ nurse.nurse_id }}
+        </td>
+
+    </tr>
+
+
+    <tr>
+
+        <th>Name</th>
+
+        <td>
+            {{ nurse.full_name }}
+        </td>
+
+    </tr>
+
+
+    <tr>
+
+        <th>Department</th>
+
+        <td>
+            {{ nurse.department }}
+        </td>
+
+    </tr>
+
+
+    <tr>
+
+        <th>Qualification</th>
+
+        <td>
+            {{ nurse.qualification }}
+        </td>
+
+    </tr>
+
+
+    <tr>
+
+        <th>Shift</th>
+
+        <td>
+            {{ nurse.shift }}
+        </td>
+
+    </tr>
+
+</table>
+
+
+<br>
+
+
+<h2>🏥 Ward Assignment</h2>
+
+
+<form method="POST">
+
+    <p>
+
+        <strong>
+            Assigned Ward
+        </strong>
+
+        <br>
+
+        <select
+            name="ward_id"
+            required
+        >
+
+            <option value="">
+                -- Select Ward --
+            </option>
+
+
+            {% for ward in wards %}
+
+            <option
+                value="{{ ward.id }}"
+
+                {% if nurse.ward_id == ward.id %}
+                    selected
+                {% endif %}
+            >
+
+                {{ ward.ward_id }}
+                -
+                {{ ward.ward_name }}
+                -
+                {{ ward.floor }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </p>
+
+
+    <br>
+
+
+    <button type="submit">
+
+        💾 Save Ward Assignment
+
+    </button>
+
+</form>
+
+
+<br>
+
+
+<a
+    href="{{ url_for(
+        'nurse.manage_nurses'
+    ) }}"
+>
+    ← Back to Nurse Management
+</a>
+
+{% endblock %}

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}DHIS{% endblock %} — Digital Hospital Information System</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+  </head>
+
+  <body>
+
+    <!-- =====================================================
+         MOBILE SIDEBAR TOGGLE
+    ====================================================== -->
+
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <div class="sidebar" id="sidebar">
+
+      <!-- Brand -->
+      <h2>DHIS</h2>
+
+      <!-- User Info -->
+      {% if session.get("username") %}
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">
+          {{ session.get("username", "U")[0]|upper }}
+        </div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">{{ session.get("username") }}</div>
+          <div class="sidebar-user-role">{{ session.get("role_name", "") }}</div>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- =====================================================
+           ADMIN NAVIGATION
+      ====================================================== -->
+
+      {% if session.get("role_name") == "Admin" %}
+
+      <div class="nav-section">
+        <span class="nav-section-title">Main</span>
+        <a href="{{ url_for('dashboard.staff_dashboard') }}">🏠 Dashboard</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Management</span>
+        <a href="{{ url_for('patient.patients') }}">👥 Patients</a>
+        <a href="{{ url_for('staff.staff_home') }}">🧑‍💼 Staff</a>
+        <a href="{{ url_for('doctor.doctors') }}">👨‍⚕️ Doctors</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Hospital Operations</span>
+        <a href="{{ url_for('appointment.appointments') }}">📅 Appointments</a>
+        <a href="{{ url_for('admission.admission_home') }}">🏥 Admissions</a>
+        <a href="{{ url_for('ward.ward_home') }}">🛏️ Wards &amp; Beds</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Clinical Services</span>
+        <a href="{{ url_for('pharmacy.pharmacy_home') }}">💊 Pharmacy</a>
+        <a href="{{ url_for('laboratory.laboratory_home') }}">🧪 Laboratory</a>
+        <a href="{{ url_for('radiologist.radiologist_dashboard') }}">🩻 Radiology</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Finance</span>
+        <a href="{{ url_for('billing.billing_home') }}">💳 Billing</a>
+        <a href="{{ url_for('charge.charge_home') }}">💰 Charge Management</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Analytics</span>
+        <a href="{{ url_for('reports.reports_home') }}">📊 Reports</a>
+      </div>
+
+      <!-- =====================================================
+           RADIOLOGIST NAVIGATION
+      ====================================================== -->
+
+      {% elif session.get("role_name") == "Radiologist" %}
+
+      <div class="nav-section">
+        <span class="nav-section-title">Main</span>
+        <a href="{{ url_for('radiologist.radiologist_dashboard') }}">🩻 Radiology</a>
+      </div>
+
+      <!-- =====================================================
+           DOCTOR NAVIGATION
+      ====================================================== -->
+
+      {% elif session.get("role_name") == "Doctor" %}
+
+      <div class="nav-section">
+        <span class="nav-section-title">Main</span>
+        <a href="{{ url_for('doctor.doctor_dashboard') }}">🏠 Dashboard</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Patient Care</span>
+        <a href="{{ url_for('doctor.doctor_patients') }}">🧑 Patients</a>
+        <a href="{{ url_for('appointment.doctor_appointments') }}">📅 Appointments</a>
+      </div>
+
+      <!-- =====================================================
+           NURSE NAVIGATION
+      ====================================================== -->
+
+      {% elif session.get("role_name") == "Nurse" %}
+
+      <div class="nav-section">
+        <span class="nav-section-title">Main</span>
+        <a href="{{ url_for('nurse.nurse_dashboard') }}">🏠 Dashboard</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Patient Care</span>
+        <a href="{{ url_for('nurse.ward_patients') }}">👥 Ward Patients</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Ward Management</span>
+        <a href="{{ url_for('nurse.assign_bed') }}">🛏️ Assign Patient to Bed</a>
+        <a href="{{ url_for('nurse.transfer_patient') }}">🔄 Transfer Patient</a>
+      </div>
+
+      <!-- =====================================================
+           RECEPTIONIST NAVIGATION
+      ====================================================== -->
+
+      {% elif session.get("role_name") == "Receptionist" %}
+
+      <div class="nav-section">
+        <span class="nav-section-title">Main</span>
+        <a href="{{ url_for('receptionist.receptionist_dashboard') }}">🏠 Dashboard</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Patient Management</span>
+        <a href="{{ url_for('patient.patients') }}">👥 Patients</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Appointment Management</span>
+        <a href="{{ url_for('appointment.appointments') }}">📅 Appointments</a>
+        <a href="{{ url_for('receptionist.doctor_availability') }}">⚙️ Doctor Availability</a>
+        <a href="{{ url_for('receptionist.doctor_holidays') }}">📅 Doctor Holidays</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Admission Management</span>
+        <a href="{{ url_for('admission.admission_home') }}">🏥 Admissions</a>
+        <a href="{{ url_for('receptionist.admission_history') }}">📋 Admission History</a>
+      </div>
+
+      <!-- =====================================================
+           BILLING NAVIGATION
+      ====================================================== -->
+
+      {% elif session.get("role_name") == "Billing" %}
+
+      <div class="nav-section">
+        <span class="nav-section-title">Billing</span>
+        <a href="{{ url_for('billing.billing_home') }}">💳 Billing</a>
+      </div>
+
+      <!-- =====================================================
+           PHARMACY NAVIGATION
+      ====================================================== -->
+
+      {% elif session.get("role_name") == "Pharmacy" %}
+
+      <div class="nav-section">
+        <span class="nav-section-title">Main</span>
+        <a href="{{ url_for('pharmacy.pharmacy_home') }}">🏠 Pharmacy</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Inventory</span>
+        <a href="{{ url_for('pharmacy.pharmacy_home') }}">💊 Medicines</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Prescriptions</span>
+        <a href="{{ url_for('pharmacy.pharmacy_prescriptions') }}">📋 Prescriptions</a>
+      </div>
+
+      <!-- =====================================================
+           LABORATORY NAVIGATION
+      ====================================================== -->
+
+      {% elif session.get("role_name") == "Laboratory" %}
+
+      <div class="nav-section">
+        <span class="nav-section-title">Main</span>
+        <a href="{{ url_for('laboratory.laboratory_home') }}">🧪 Laboratory</a>
+      </div>
+
+      <!-- =====================================================
+           PATIENT NAVIGATION
+      ====================================================== -->
+
+      {% elif session.get("role_name") == "Patient" %}
+
+      <div class="nav-section">
+        <span class="nav-section-title">Main</span>
+        <a href="{{ url_for('patient.patient_dashboard') }}">🏠 Dashboard</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Appointments</span>
+        <a href="{{ url_for('appointment.patient_book_appointment') }}">➕ Book Appointment</a>
+        <a href="{{ url_for('appointment.patient_appointments') }}">📋 My Appointments</a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-section-title">Account</span>
+        <a href="{{ url_for('patient.change_password') }}">🔐 Change Password</a>
+      </div>
+
+      {% endif %}
+
+      <!-- =====================================================
+           LOGOUT
+      ====================================================== -->
+
+      <div class="logout-section">
+        <a href="{{ url_for('auth.staff_logout') }}">🚪 Logout</a>
+      </div>
+
+    </div>
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <div class="content">
+
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash-message {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+
+    </div>
+
+    <!-- Sidebar toggle JS -->
+    <script>
+      const toggle = document.getElementById('sidebarToggle');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+
+      function openSidebar() {
+        sidebar.classList.add('sidebar-open');
+        overlay.classList.add('overlay-active');
+      }
+      function closeSidebar() {
+        sidebar.classList.remove('sidebar-open');
+        overlay.classList.remove('overlay-active');
+      }
+
+      toggle.addEventListener('click', () => {
+        sidebar.classList.contains('sidebar-open') ? closeSidebar() : openSidebar();
+      });
+      overlay.addEventListener('click', closeSidebar);
+    </script>
+
+  </body>
+</html>

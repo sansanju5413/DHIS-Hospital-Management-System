@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Edit Bed{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>✏️ Edit Bed</h1>
+  <p>Update bed ID: {{ bed.bed_id }}</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="form-card" style="max-width:600px;">
+  <h3>Bed Details</h3>
+  <form method="POST">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="bed_id">Bed ID</label>
+        <input type="text" id="bed_id" name="bed_id" value="{{ bed.bed_id }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="bed_number">Bed Number</label>
+        <input type="text" id="bed_number" name="bed_number" value="{{ bed.bed_number }}" required>
+      </div>
+
+      <div class="form-group form-full">
+        <label for="ward_id">Ward</label>
+        <select id="ward_id" name="ward_id" required>
+          <option value="">-- Select Ward --</option>
+          {% for ward in wards %}
+          <option value="{{ ward.id }}" {% if ward.id == bed.ward_id %}selected{% endif %}>
+            {{ ward.ward_id }} - {{ ward.ward_name }} - {{ ward.floor }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Status</label>
+        <input type="text" value="{{ bed.status }}" readonly style="background:var(--clr-border-light);">
+      </div>
+
+      <div class="form-group">
+        <label>Patient ID</label>
+        <input type="text" value="{{ bed.patient_id or '-' }}" readonly style="background:var(--clr-border-light);">
+      </div>
+
+      <div class="form-group form-full">
+        <label>Assigned Nurse</label>
+        <input type="text" value="{{ bed.assigned_nurse_id or '-' }}" readonly style="background:var(--clr-border-light);">
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Update Bed</button>
+      <a href="{{ url_for('bed.bed_home') }}" class="btn btn-secondary">← Back to Bed Management</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

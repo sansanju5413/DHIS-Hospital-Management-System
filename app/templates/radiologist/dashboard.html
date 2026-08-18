@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Radiologist Dashboard{% endblock %}
+{% block content %}
+
+<div class="dashboard-header">
+  <div>
+    <h1>Radiology Dashboard</h1>
+    <p>Welcome, <strong>{{ username }}</strong> 👋</p>
+    <span>Review and update assigned radiology test reports</span>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-card-header">
+    <h2>🩻 Radiology Tests</h2>
+  </div>
+  <div class="table-container">
+    <table class="radiology-table">
+      <thead>
+        <tr>
+          <th>Test ID</th>
+          <th>Patient ID</th>
+          <th>Test Name</th>
+          <th>Test Type</th>
+          <th>Test Date</th>
+          <th>Result</th>
+          <th>Status</th>
+          <th>Remarks</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for test in radiology_tests %}
+        <tr>
+          <td><strong>{{ test.test_id }}</strong></td>
+          <td>{{ test.patient_id }}</td>
+          <td>{{ test.test_name }}</td>
+          <td>{{ test.test_type }}</td>
+          <td>{{ test.test_date }}</td>
+          <td>{{ test.result or "—" }}</td>
+          <td>
+            {% if test.status == "Pending" %}
+              <span class="status-badge badge-warning status">{{ test.status }}</span>
+            {% else %}
+              <span class="status-badge badge-success status">{{ test.status }}</span>
+            {% endif %}
+          </td>
+          <td>{{ test.remarks or "—" }}</td>
+          <td>
+            {% if test.status == "Pending" %}
+            <a class="update-btn" href="{{ url_for('radiologist.update_report', id=test.id) }}">
+              📝 Update Report
+            </a>
+            {% else %}
+            <span class="already-dispensed">✅ Completed</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9" class="no-data">🩻 No Radiology Tests Found</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

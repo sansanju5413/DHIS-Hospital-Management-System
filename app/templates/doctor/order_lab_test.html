@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Order Laboratory Test{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Order Laboratory Test</h1>
+  <p>Patient: {{ patient.full_name }} (ID: {{ patient.patient_id }})</p>
+</div>
+
+<div class="form-card" style="max-width:600px;">
+  <h3>Test Order Details</h3>
+  <form method="POST">
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="test_id">Test ID</label>
+      <input type="text" id="test_id" name="test_id" placeholder="Example: LAB001" required>
+    </div>
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="test_name">Test Name</label>
+      <input type="text" id="test_name" name="test_name" placeholder="Example: Complete Blood Count" required>
+    </div>
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="test_type">Test Type</label>
+      <select id="test_type" name="test_type" required>
+        <option value="">Select Test Type</option>
+        <option value="Blood Test">Blood Test</option>
+        <option value="Urine Test">Urine Test</option>
+        <option value="Biochemistry">Biochemistry</option>
+        <option value="Microbiology">Microbiology</option>
+        <option value="Pathology">Pathology</option>
+        <option value="Radiology">Radiology</option>
+      </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom:24px;">
+      <label for="remarks">Remarks</label>
+      <textarea id="remarks" name="remarks" rows="3" placeholder="Optional remarks"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">🧪 Order Laboratory Test</button>
+      <a href="{{ url_for('doctor.view_patient', id=patient.id) }}" class="btn btn-secondary">← Back to Patient</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

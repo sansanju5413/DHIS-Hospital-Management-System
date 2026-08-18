@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <h1>📅 Appointments</h1>
+      <p>Manage patient appointments, schedules, and statuses</p>
+    </div>
+    <a href="{{ url_for('appointment.add_appointment') }}" class="btn btn-primary">➕ Add Appointment</a>
+  </div>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="table-card">
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Appt ID</th>
+          <th>Patient ID</th>
+          <th>Doctor ID</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for appointment in appointments %}
+        <tr>
+          <td><strong>{{ appointment.appointment_id }}</strong></td>
+          <td>{{ appointment.patient_id }}</td>
+          <td>{{ appointment.doctor_id }}</td>
+          <td>{{ appointment.appointment_date }}</td>
+          <td>{{ appointment.appointment_time }}</td>
+          <td>{{ appointment.reason or "—" }}</td>
+          <td>
+            {% set s = appointment.status %}
+            {% if s == "Confirmed" %}
+              <span class="status-badge badge-success">✅ {{ s }}</span>
+            {% elif s in ["Pending", "Awaiting Patient Confirmation"] %}
+              <span class="status-badge badge-warning">⏳ {{ s }}</span>
+            {% elif s in ["Cancelled", "Rejected"] %}
+              <span class="status-badge badge-danger">❌ {{ s }}</span>
+            {% else %}
+              <span class="status-badge badge-info">{{ s }}</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="action-row">
+              {% if appointment.status == "Pending" %}
+                <a href="{{ url_for('appointment.confirm_appointment', id=appointment.id) }}" class="btn btn-success btn-sm">✅ Confirm</a>
+                <a href="{{ url_for('appointment.reject_appointment', id=appointment.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to reject this appointment?');">❌ Reject</a>
+              {% endif %}
+              <a href="{{ url_for('appointment.edit_appointment', id=appointment.id) }}" class="btn btn-secondary btn-sm">✏️ Edit</a>
+              <a href="{{ url_for('appointment.delete_appointment', id=appointment.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this appointment?');">🗑️ Delete</a>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" class="no-data">No Appointments Found</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

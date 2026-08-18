@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Add Staff{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>🧑‍💼 Add Staff</h1>
+  <p>Register a new staff member and configure login permissions</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  {{ error }}
+</div>
+{% endif %}
+
+<div class="form-card">
+  <form method="POST">
+
+    <h3>Staff Information</h3>
+    <div class="form-grid" style="margin-bottom:24px;">
+
+      <div class="form-group">
+        <label for="full_name">Full Name</label>
+        <input type="text" id="full_name" name="full_name" required placeholder="Full Name">
+      </div>
+
+      <div class="form-group">
+        <label for="designation">Designation</label>
+        <input type="text" id="designation" name="designation" placeholder="Example: Nurse, Lab Technician" required>
+      </div>
+
+      <div class="form-group">
+        <label for="department">Department</label>
+        <select id="department" name="department" required>
+          <option value="">-- Select Department --</option>
+          <option value="Nursing">Nursing</option>
+          <option value="Laboratory">Laboratory</option>
+          <option value="Pharmacy">Pharmacy</option>
+          <option value="Radiology">Radiology</option>
+          <option value="Billing">Billing</option>
+          <option value="Reception">Reception</option>
+          <option value="Administration">Administration</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="role_name">System Login Role</label>
+        <select id="role_name" name="role_name" required>
+          <option value="">-- Select Login Role --</option>
+          <option value="Nurse">Nurse</option>
+          <option value="Laboratory">Laboratory</option>
+          <option value="Pharmacy">Pharmacy</option>
+          <option value="Radiologist">Radiologist</option>
+          <option value="Billing">Billing</option>
+          <option value="Receptionist">Receptionist</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" name="phone" required placeholder="Phone Number">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="Email Address">
+      </div>
+
+      <div class="form-group">
+        <label for="joining_date">Joining Date</label>
+        <input type="date" id="joining_date" name="joining_date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="shift">Shift</label>
+        <select id="shift" name="shift" required>
+          <option value="Morning">Morning</option>
+          <option value="Afternoon">Afternoon</option>
+          <option value="Night">Night</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">👤 Create Staff Account</button>
+      <a href="{{ url_for('staff.staff_home') }}" class="btn btn-secondary">← Back to Staff</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

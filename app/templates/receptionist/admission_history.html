@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Admission History{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <h1>📋 Admission History</h1>
+      <p>Complete log of current and past inpatient admissions</p>
+    </div>
+    <a href="{{ url_for('receptionist.admissions') }}" class="btn btn-primary">➕ Admit Patient</a>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Admission ID</th>
+          <th>Patient ID</th>
+          <th>Doctor ID</th>
+          <th>Admission Date</th>
+          <th>Discharge Date</th>
+          <th>Type</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Remarks</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for admission in admissions %}
+        <tr>
+          <td><strong>{{ admission.admission_id }}</strong></td>
+          <td>{{ admission.patient_id }}</td>
+          <td>{{ admission.doctor_id or "—" }}</td>
+          <td>{{ admission.admission_date }}</td>
+          <td>{{ admission.discharge_date or "—" }}</td>
+          <td><span class="status-badge badge-info">{{ admission.admission_type }}</span></td>
+          <td>{{ admission.reason }}</td>
+          <td>
+            {% if admission.status == "Admitted" %}
+              <span class="status-badge badge-success">🏥 Admitted</span>
+            {% elif admission.status == "Discharged" %}
+              <span class="status-badge badge-neutral">✅ Discharged</span>
+            {% else %}
+              <span class="status-badge badge-warning">{{ admission.status }}</span>
+            {% endif %}
+          </td>
+          <td>{{ admission.remarks or "—" }}</td>
+          <td>
+            {% if admission.status == "Admitted" %}
+              <span class="status-badge badge-success">🏥 Currently Admitted</span>
+            {% elif admission.status == "Discharged" %}
+              <span class="status-badge badge-neutral">✔ Discharged</span>
+            {% else %}
+              <span class="status-badge badge-info">{{ admission.status }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="10" class="no-data">No admission records found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="back-button">
+  <a href="{{ url_for('receptionist.receptionist_dashboard') }}">← Back to Dashboard</a>
+</div>
+
+{% endblock %}

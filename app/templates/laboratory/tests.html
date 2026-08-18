@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Laboratory{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <h1>🧪 Laboratory</h1>
+      <p>Laboratory diagnostic tests, sample processing, and results</p>
+    </div>
+    <a href="{{ url_for('laboratory.add_test') }}" class="btn btn-primary">➕ Add Laboratory Test</a>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-container">
+    <table class="dhis-table">
+      <thead>
+        <tr>
+          <th>Test ID</th>
+          <th>Patient ID</th>
+          <th>Test Name</th>
+          <th>Test Type</th>
+          <th>Test Date</th>
+          <th>Result</th>
+          <th>Status</th>
+          <th>Remarks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for test in tests %}
+        <tr>
+          <td><strong>{{ test.test_id }}</strong></td>
+          <td>{{ test.patient_id }}</td>
+          <td>{{ test.test_name }}</td>
+          <td><span class="status-badge badge-info">{{ test.test_type }}</span></td>
+          <td>{{ test.test_date }}</td>
+          <td>
+            {% if test.result %}{{ test.result }}{% else %}<span style="color:var(--clr-text-muted);">Not Available</span>{% endif %}
+          </td>
+          <td>
+            {% if test.status == "Completed" %}
+              <span class="status-badge badge-success">Completed</span>
+            {% else %}
+              <span class="status-badge badge-warning">{{ test.status }}</span>
+            {% endif %}
+          </td>
+          <td>{{ test.remarks or "—" }}</td>
+          <td>
+            <div class="action-row">
+              {% if test.status == "Pending" %}
+                <a href="{{ url_for('laboratory.enter_result', id=test.id) }}" class="btn btn-primary btn-sm">🧪 Enter Result</a>
+              {% else %}
+                <span class="status-badge badge-success">✅ Completed</span>
+              {% endif %}
+              <a href="{{ url_for('laboratory.edit_test', id=test.id) }}" class="btn btn-secondary btn-sm">✏️ Edit</a>
+              <a href="{{ url_for('laboratory.delete_test', id=test.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this laboratory test?');">🗑️ Delete</a>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9" class="no-data">No Laboratory Tests Found</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

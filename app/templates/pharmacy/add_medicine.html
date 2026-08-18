@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Add Medicine{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>💊 Add Medicine</h1>
+  <p>Add a new medicine to the pharmacy inventory</p>
+</div>
+
+<div class="form-card">
+  <h3>Medicine Details</h3>
+  <form method="POST">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="medicine_id">Medicine ID</label>
+        <input type="text" id="medicine_id" name="medicine_id" required placeholder="Example: MED001">
+      </div>
+
+      <div class="form-group">
+        <label for="medicine_name">Medicine Name</label>
+        <input type="text" id="medicine_name" name="medicine_name" required placeholder="Example: Paracetamol 500mg">
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" placeholder="e.g. Analgesic, Antibiotic">
+      </div>
+
+      <div class="form-group">
+        <label for="manufacturer">Manufacturer</label>
+        <input type="text" id="manufacturer" name="manufacturer" placeholder="e.g. Cipla">
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" min="0" placeholder="e.g. 100">
+      </div>
+
+      <div class="form-group">
+        <label for="price">Price (₹)</label>
+        <input type="number" id="price" name="price" step="0.01" min="0" placeholder="e.g. 25.50">
+      </div>
+
+      <div class="form-group">
+        <label for="expiry_date">Expiry Date</label>
+        <input type="date" id="expiry_date" name="expiry_date">
+      </div>
+
+      <div class="form-group form-full">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="3" placeholder="Medicine description or composition"></textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">💾 Save Medicine</button>
+      <a href="{{ url_for('pharmacy.pharmacy_home') }}" class="btn btn-secondary">← Back to Pharmacy</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

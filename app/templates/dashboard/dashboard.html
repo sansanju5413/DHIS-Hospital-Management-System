@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+
+<div class="admin-dashboard">
+
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <div>
+      <h1>Admin Dashboard</h1>
+      <p>Welcome back, <strong>{{ username }}</strong> 👋</p>
+      <span>Digital Hospital Information System</span>
+    </div>
+  </div>
+
+  <!-- OVERVIEW CARDS -->
+  <div class="dashboard-section">
+    <h2>📊 Hospital Overview</h2>
+
+    <div class="dashboard-cards">
+
+      <a href="{{ url_for('patient.patients') }}" class="dashboard-card-link">
+        <div class="card" style="border-left:4px solid #2563eb;">
+          <div class="card-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">👥</div>
+          <div class="card-content">
+            <h3>Total Patients</h3>
+            <p>{{ total_patients }}</p>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ url_for('doctor.doctors') }}" class="dashboard-card-link">
+        <div class="card" style="border-left:4px solid #059669;">
+          <div class="card-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">👨‍⚕️</div>
+          <div class="card-content">
+            <h3>Total Doctors</h3>
+            <p>{{ total_doctors }}</p>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ url_for('staff.staff_home') }}" class="dashboard-card-link">
+        <div class="card" style="border-left:4px solid #7c3aed;">
+          <div class="card-icon" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">🧑‍💼</div>
+          <div class="card-content">
+            <h3>Total Staff</h3>
+            <p>{{ total_staff }}</p>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ url_for('appointment.appointments') }}" class="dashboard-card-link">
+        <div class="card" style="border-left:4px solid #d97706;">
+          <div class="card-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">📅</div>
+          <div class="card-content">
+            <h3>Appointments</h3>
+            <p>{{ total_appointments }}</p>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ url_for('pharmacy.pharmacy_home') }}" class="dashboard-card-link">
+        <div class="card" style="border-left:4px solid #0284c7;">
+          <div class="card-icon" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);">💊</div>
+          <div class="card-content">
+            <h3>Medicines</h3>
+            <p>{{ total_medicines }}</p>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ url_for('laboratory.laboratory_home') }}" class="dashboard-card-link">
+        <div class="card" style="border-left:4px solid #9333ea;">
+          <div class="card-icon" style="background:linear-gradient(135deg,#f3e8ff,#e9d5ff);">🧪</div>
+          <div class="card-content">
+            <h3>Lab Tests</h3>
+            <p>{{ total_lab_tests }}</p>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ url_for('billing.billing_home') }}" class="dashboard-card-link">
+        <div class="card" style="border-left:4px solid #059669;">
+          <div class="card-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">💳</div>
+          <div class="card-content">
+            <h3>Total Bills</h3>
+            <p>{{ total_bills }}</p>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ url_for('billing.billing_home') }}" class="dashboard-card-link">
+        <div class="card" style="border-left:4px solid #dc2626;">
+          <div class="card-icon" style="background:linear-gradient(135deg,#fee2e2,#fecaca);">⏳</div>
+          <div class="card-content">
+            <h3>Pending Payments</h3>
+            <p>{{ pending_bills }}</p>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- QUICK ACCESS -->
+  <div class="quick-access">
+    <h2>⚡ Quick Access</h2>
+    <div class="quick-access-grid">
+      <a href="{{ url_for('patient.patients') }}">👥<span>Patients</span></a>
+      <a href="{{ url_for('doctor.doctors') }}">👨‍⚕️<span>Doctors</span></a>
+      <a href="{{ url_for('staff.staff_home') }}">🧑‍💼<span>Staff</span></a>
+      <a href="{{ url_for('ward.ward_home') }}">🏥<span>Wards</span></a>
+      <a href="{{ url_for('charge.charge_home') }}">💰<span>Charges</span></a>
+      <a href="{{ url_for('reports.reports_home') }}">📊<span>Reports</span></a>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

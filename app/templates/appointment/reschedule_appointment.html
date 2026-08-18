@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Reschedule Appointment{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>📅 Reschedule Appointment</h1>
+  <p>Modify date, time, or assigned doctor for Appointment: {{ appointment.appointment_id }}</p>
+</div>
+
+{% if error %}
+<div class="flash-message error">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+<div class="info-card" style="margin-bottom:24px;max-width:600px;">
+  <div class="info-card-header"><h3>📋 Current Appointment Info</h3></div>
+  <div class="info-card-body" style="padding:0;">
+    <table class="detail-table">
+      <tr><th>Appointment ID</th><td><strong>{{ appointment.appointment_id }}</strong></td></tr>
+      <tr><th>Patient ID</th><td>{{ appointment.patient_id }}</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="form-card" style="max-width:600px;">
+  <h3>New Schedule</h3>
+  <form method="POST">
+
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="doctor_id">Doctor</label>
+      <select id="doctor_id" name="doctor_id" required>
+        {% for doctor in doctors %}
+        <option value="{{ doctor.doctor_id }}" {% if doctor.doctor_id == appointment.doctor_id %}selected{% endif %}>
+          {{ doctor.doctor_id }} - {{ doctor.full_name }} - {{ doctor.specialization }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-grid" style="margin-bottom:24px;">
+      <div class="form-group">
+        <label for="appointment_date">New Date</label>
+        <input type="date" id="appointment_date" name="appointment_date" value="{{ appointment.appointment_date }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="appointment_time">New Time</label>
+        <input type="time" id="appointment_time" name="appointment_time" value="{{ appointment.appointment_time.strftime('%H:%M') if appointment.appointment_time else '' }}" required>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg">📅 Reschedule Appointment</button>
+      <a href="{{ url_for('receptionist.receptionist_dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}
