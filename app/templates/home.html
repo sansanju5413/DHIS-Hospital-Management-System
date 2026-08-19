@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DHIS | Digital Hospital Information System</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/home.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-hospital"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>DHIS</h2>
+          <span>Digital Hospital Information System</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="{{ url_for('auth.patient_login') }}"> Patient Login </a>
+
+        <a href="{{ url_for('auth.staff_login') }}" class="staff-login">
+          <i class="fa-solid fa-user-doctor"></i>
+          Staff Login
+        </a>
+      </nav>
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <main class="hero">
+      <!-- LEFT SIDE -->
+
+      <section class="hero-content">
+        <div class="badge">
+          <i class="fa-solid fa-shield-heart"></i>
+
+          Smart • Secure • Connected Healthcare
+        </div>
+
+        <h1>Welcome to <span>DHIS</span></h1>
+
+        <h2>Digital Hospital Information System</h2>
+
+        <p>
+          A modern hospital management platform designed to connect patients,
+          doctors, nurses, staff and hospital services through one secure
+          digital system.
+        </p>
+
+        <!-- PORTAL BUTTONS -->
+
+        <div class="portal-buttons">
+          <a
+            href="{{ url_for('auth.patient_login') }}"
+            class="portal-btn primary"
+          >
+            <span>
+              <i class="fa-solid fa-user"></i>
+            </span>
+
+            Patient Portal
+
+            <strong>
+              <i class="fa-solid fa-arrow-right"></i>
+            </strong>
+          </a>
+
+          <a
+            href="{{ url_for('auth.staff_login') }}"
+            class="portal-btn secondary"
+          >
+            <span>
+              <i class="fa-solid fa-user-doctor"></i>
+            </span>
+
+            Staff Portal
+
+            <strong>
+              <i class="fa-solid fa-arrow-right"></i>
+            </strong>
+          </a>
+        </div>
+
+        <!-- REGISTRATION -->
+
+        <div class="registration">
+          <span> New patient? </span>
+
+          <a href="{{ url_for('auth.patient_register') }}">
+            Create an account
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= DASHBOARD PREVIEW ================= -->
+
+      <section class="dashboard-preview">
+        <div class="preview-header">
+          <div class="preview-brand">
+            <div class="preview-icon">
+              <i class="fa-solid fa-hospital"></i>
+            </div>
+
+            <div>
+              <h3>DHIS Healthcare</h3>
+
+              <span> Hospital Management </span>
+            </div>
+          </div>
+
+          <div class="online">
+            <span></span>
+
+            Online
+          </div>
+        </div>
+
+        <div class="preview-divider"></div>
+
+        <div class="overview-header">
+          <span> Hospital Overview </span>
+
+          <span> Today </span>
+        </div>
+
+        <!-- FEATURE CARDS -->
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon purple">
+              <i class="fa-solid fa-users"></i>
+            </div>
+
+            <h4>Patients</h4>
+
+            <p>Connected care</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon green">
+              <i class="fa-solid fa-user-doctor"></i>
+            </div>
+
+            <h4>Doctors</h4>
+
+            <p>Medical care</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon blue">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+            <h4>Appointments</h4>
+
+            <p>Easy scheduling</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon yellow">
+              <i class="fa-solid fa-flask"></i>
+            </div>
+
+            <h4>Laboratory</h4>
+
+            <p>Test management</p>
+          </div>
+        </div>
+
+        <!-- STATUS -->
+
+        <div class="connection-status">
+          <div>
+            <small> Digital Healthcare </small>
+
+            <strong> All services connected </strong>
+          </div>
+
+          <div class="status-dot"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= WHY DHIS ================= -->
+
+    <section class="features-section">
+      <div class="section-heading">
+        <span> WHY DHIS </span>
+
+        <h2>Healthcare, connected in one place.</h2>
+
+        <p>
+          DHIS brings essential hospital operations together through one
+          centralized digital platform.
+        </p>
+      </div>
+
+      <div class="feature-items">
+        <!-- SECURITY -->
+
+        <div class="feature-item">
+          <div class="feature-item-icon">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+
+          <h3>Secure & Private</h3>
+
+          <p>
+            Designed to keep healthcare information protected and accessible to
+            authorized users.
+          </p>
+        </div>
+
+        <!-- CONNECTED CARE -->
+
+        <div class="feature-item">
+          <div class="feature-item-icon">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+
+          <h3>Connected Care</h3>
+
+          <p>
+            Connect patients, doctors, nurses and hospital departments through
+            one system.
+          </p>
+        </div>
+
+        <!-- EFFICIENCY -->
+
+        <div class="feature-item">
+          <div class="feature-item-icon">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+
+          <h3>Efficient Management</h3>
+
+          <p>
+            Simplify appointments, laboratory services, billing, pharmacy and
+            hospital workflows.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+      <div>
+        <strong> DHIS </strong>
+
+        <span> Digital Hospital Information System </span>
+      </div>
+
+      <p>© 2026 DHIS. Digital Healthcare Management Platform.</p>
+    </footer>
+  </body>
+</html>
