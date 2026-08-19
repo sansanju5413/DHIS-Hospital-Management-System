@@ -1,3 +1,5 @@
+from app.models.role import Role
+from app.models.user import User
 from app.routes.reports import reports
 from flask import Flask
 from flask_bcrypt import Bcrypt
@@ -25,7 +27,74 @@ from app.routes.admission import admission
 from app.routes.ward import ward
 from app.routes.bed import bed
 from app.routes.charge import charge
+def seed_initial_data():
 
+    # --------------------------------
+    # Create required roles
+    # --------------------------------
+
+    roles = [
+        "Admin",
+        "Doctor",
+        "Patient",
+        "Nurse",
+        "Radiologist",
+        "Receptionist",
+        "Billing",
+        "Laboratory",
+        "Pharmacy"
+    ]
+
+    for role_name in roles:
+
+        existing_role = Role.query.filter_by(
+            role_name=role_name
+        ).first()
+
+        if not existing_role:
+
+            db.session.add(
+                Role(role_name=role_name)
+            )
+
+    db.session.commit()
+
+    # --------------------------------
+    # Create Admin account
+    # --------------------------------
+
+    admin = User.query.filter_by(
+        username="admin"
+    ).first()
+
+    if not admin:
+
+        admin_role = Role.query.filter_by(
+            role_name="Admin"
+        ).first()
+
+        hashed_password = bcrypt.generate_password_hash(
+            "admin123"
+        ).decode("utf-8")
+
+        admin = User(
+            username="admin",
+            email="admin@dhis.com",
+            password=hashed_password,
+            full_name="DHIS Administrator",
+            role_id=admin_role.id,
+            is_active=True,
+            must_change_password=False
+        )
+
+        db.session.add(admin)
+        db.session.commit()
+
+        print("Initial Admin account created.")
+
+    else:
+
+        print("Admin account already exists.")
 
 def create_app():
     app = Flask(__name__)
@@ -58,5 +127,6 @@ def create_app():
 
     with app.app_context():
         db.create_all()
+        seed_initial_data()
 
     return app
