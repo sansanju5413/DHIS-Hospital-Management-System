@@ -397,3 +397,36 @@ staff
 users
 vital_signs
 wards
+
+🔗 Database Relationships
+The application uses SQLAlchemy models to represent relationships between hospital entities.
+Users
+ │
+ ├── Roles
+ ├── Patients
+ ├── Doctors
+ ├── Nurses
+ └── Staff
+
+Patients
+ │
+ ├── Appointments
+ ├── Admissions
+ ├── Discharges
+ ├── Prescriptions
+ ├── Laboratory Tests
+ ├── Vital Signs
+ ├── Nursing Notes
+ └── Bills
+
+Doctors
+ │
+ ├── Appointments
+ ├── Doctor Schedules
+ ├── Doctor Holidays
+ └── Prescriptions
+
+Admissions
+ │
+ ├── Wards
+ └── Beds
