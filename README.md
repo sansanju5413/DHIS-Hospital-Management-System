@@ -430,3 +430,317 @@ Admissions
  │
  ├── Wards
  └── Beds
+
+📂 Project Structure
+
+DHIS/
+│
+├── app/
+│   │
+│   ├── models/
+│   │   ├── admission.py
+│   │   ├── admission_request.py
+│   │   ├── appointment.py
+│   │   ├── bed.py
+│   │   ├── bill.py
+│   │   ├── charge.py
+│   │   ├── discharge.py
+│   │   ├── doctor.py
+│   │   ├── doctor_holiday.py
+│   │   ├── doctor_schedule.py
+│   │   ├── laboratory_test.py
+│   │   ├── medication_administration.py
+│   │   ├── medicine.py
+│   │   ├── nurse.py
+│   │   ├── nursing_note.py
+│   │   ├── patient.py
+│   │   ├── prescription.py
+│   │   ├── role.py
+│   │   ├── shift_handover.py
+│   │   ├── staff.py
+│   │   ├── user.py
+│   │   ├── vital_sign.py
+│   │   └── ward.py
+│   │
+│   ├── routes/
+│   │   ├── auth.py
+│   │   ├── main.py
+│   │   ├── dashboard.py
+│   │   ├── patient.py
+│   │   ├── doctor.py
+│   │   ├── nurse.py
+│   │   ├── receptionist.py
+│   │   ├── laboratory.py
+│   │   ├── pharmacy.py
+│   │   ├── billing.py
+│   │   ├── radiology.py
+│   │   └── ...
+│   │
+│   ├── templates/
+│   │   ├── auth/
+│   │   ├── patient/
+│   │   ├── doctor/
+│   │   ├── nurse/
+│   │   ├── receptionist/
+│   │   ├── laboratory/
+│   │   ├── pharmacy/
+│   │   ├── billing/
+│   │   ├── radiology/
+│   │   ├── dashboard/
+│   │   └── home.html
+│   │
+│   ├── static/
+│   │   └── css/
+│   │
+│   ├── database.py
+│   └── __init__.py
+│
+├── config.py
+├── app.py
+├── requirements.txt
+├── .env
+└── README.md
+
+🚀 Installation & Setup
+1. Clone the Repository
+git clone https://github.com/sansanju5413/DHIS-Hospital-Management-System.git
+
+Move into the project directory:
+cd DHIS-Hospital-Management-System
+
+🐍 2. Create Virtual Environment
+python -m venv venv
+Activate the virtual environment on Windows:
+venv\Scripts\activate
+
+📦 3. Install Dependencies
+pip install -r requirements.txt
+
+🗄️ 4. Create Database
+Create a database named:
+CREATE DATABASE dhis_db;
+If you are using phpMyAdmin:
+Open phpMyAdmin.
+Click New.
+Enter:
+dhis_db
+Click Create.
+
+⚙️ 5. Configure Environment Variables
+Create a .env file in the project root.
+Example:
+SECRET_KEY=your_secret_key
+
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=dhis_db
+DB_USER=root
+DB_PASSWORD=your_database_password
+⚠️ Never upload your .env file or database password to GitHub.
+Add the following to .gitignore:
+.env
+venv/
+__pycache__/
+*.pyc
+▶️ 6. Run the Application
+Activate the virtual environment and run:
+python app.py
+The application should start at:
+http://127.0.0.1:5000
+Open the URL in your browser.
+☁️ Deployment
+The DHIS project is deployed using Railway.
+Deployment workflow:
+Local Development
+       │
+       ▼
+   Git Commit
+       │
+       ▼
+     GitHub
+       │
+       ▼
+    Railway
+       │
+       ▼
+ Production Server
+       │
+       ▼
+   Live Website
+The GitHub repository is connected to Railway, allowing changes pushed to the repository to trigger a new deployment.
+
+🔄 Development Workflow
+Write Code
+    ↓
+Test Locally
+    ↓
+Check Database
+    ↓
+git status
+    ↓
+git add .
+    ↓
+git commit
+    ↓
+git push
+    ↓
+GitHub
+    ↓
+Railway Deployment
+Example:
+git status
+git add .
+git commit -m "Update DHIS homepage"
+git push origin main
+🔐 Security
+DHIS includes several security-oriented features:
+Password hashing
+Environment variables for database credentials
+Session-based authentication
+Role-based authorization
+Protected routes
+Account status validation
+Separation of application configuration
+.env exclusion from Git
+For real-world production deployment, additional security, privacy and compliance measures would be required.
+
+📊 Hospital Workflow
+A simplified DHIS hospital workflow:
+Patient
+   │
+   ▼
+Registration
+   │
+   ▼
+Appointment
+   │
+   ▼
+Doctor Consultation
+   │
+   ├───────────────┐
+   │               │
+   ▼               ▼
+Laboratory      Prescription
+   │               │
+   ▼               ▼
+Test Result     Pharmacy
+   │               │
+   └───────┬───────┘
+           │
+           ▼
+       Treatment
+           │
+           ▼
+       Admission
+           │
+           ▼
+        Billing
+           │
+           ▼
+       Discharge
+
+🧑‍💻 Development
+This project demonstrates practical full-stack web development using:
+Backend
+Python
+Flask
+Flask Blueprints
+Flask Application Factory
+SQLAlchemy ORM
+Authentication
+Authorization
+Session Management
+Password Hashing
+Business Logic
+Database
+MySQL / MariaDB
+SQL
+SQLAlchemy
+Relational Database Design
+Primary Keys
+Foreign Keys
+Database Relationships
+CRUD Operations
+Frontend
+HTML5
+CSS3
+JavaScript
+Jinja2 Templates
+Responsive User Interfaces
+Forms
+Dashboards
+Development & Deployment
+VS Code
+Git
+GitHub
+phpMyAdmin
+MySQL / MariaDB
+Railway
+
+
+📚 What This Project Demonstrates
+DHIS demonstrates practical knowledge of:
+Full-stack web application development
+Flask backend development
+Database-driven application development
+MVC-style application organization
+Authentication and authorization
+Role-based access control
+CRUD operations
+Relational database design
+SQLAlchemy ORM
+Hospital workflow management
+Frontend development
+Git and GitHub
+Cloud deployment
+
+🚀 Future Enhancements
+Possible future improvements include:
+📱 Mobile application
+📊 Advanced analytics dashboards
+📧 Email notifications
+🔔 Real-time notifications
+📄 PDF medical reports
+💳 Online payment gateway
+🤖 AI-assisted healthcare features
+🩺 Telemedicine
+📈 Hospital performance analytics
+🔐 Two-factor authentication
+🗃️ Advanced audit logging
+☁️ Production-grade cloud database
+🔄 Automated database backups
+⚠️ Disclaimer
+DHIS is an educational/software development project created to demonstrate hospital management workflows.
+It should not be considered a certified medical information system or used for real-world clinical decision-making without appropriate security, privacy, compliance, validation and regulatory requirements.
+
+
+
+
+👨‍💻 Developer
+Sanju H S
+Bachelor of Engineering in Artificial
+Intelligence & Machine Learning.
+
+Areas of Interest
+Full-Stack Web Development
+Python
+Flask
+Django 
+SQL
+Database Development
+Data Analytics
+Artificial Intelligence & Machine Learning
+
+🔗 Project Links
+🌐 Live Demo
+https://dhis-hospital-management-system-production.up.railway.app⁠�
+
+💻 GitHub Repository
+https://github.com/sansanju5413/DHIS-Hospital-Management-System⁠�
+
+⭐ Support
+If you find this project useful or interesting, consider giving the repository a ⭐ on GitHub.
+
+🏥 DHIS
+Digital Hospital Information System
+Connecting Patients. Empowering Healthcare. Digitizing Hospitals.
