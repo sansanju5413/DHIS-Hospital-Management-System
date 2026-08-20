@@ -346,3 +346,54 @@ System Architecture
                     │     MySQL / MariaDB  │
                     └──────────────────────┘
 
+# 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend Programming |
+| Flask | Web Application Framework |
+| SQLAlchemy | ORM and Database Interaction |
+| MySQL / MariaDB | Relational Database |
+| PyMySQL | Python Database Driver |
+| Flask-Bcrypt | Password Hashing |
+| Jinja2 | Server-Side Templating |
+| HTML5 | Webpage Structure |
+| CSS3 | User Interface Styling |
+| JavaScript | Client-Side Interactions |
+| Git | Version Control |
+| GitHub | Source Code Management |
+| Railway | Application Deployment |
+| phpMyAdmin | Database Management |
+
+---
+
+# 🗄️ Database
+
+DHIS uses a relational database architecture.
+
+The `dhis_db` database contains the following major tables:
+
+```text
+admission_requests
+admissions
+appointments
+beds
+bills
+charges
+discharges
+doctor_holidays
+doctor_schedules
+doctors
+laboratory_tests
+medication_administrations
+medicine
+nurses
+nursing_notes
+patients
+prescriptions
+roles
+shift_handovers
+staff
+users
+vital_signs
+wards
